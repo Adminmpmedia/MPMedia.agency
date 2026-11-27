@@ -79,7 +79,7 @@ export default function CreatorsSection({
             EXCLUSIVE CREATORS
           </div>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Our Exclusive Talents
+            Popular Creator
           </h2>
           <p className="mt-3 text-sm text-slate-300 sm:text-base">
             Explore our curated 9-creator featured roster across AI Tools, Tech Reviews,
