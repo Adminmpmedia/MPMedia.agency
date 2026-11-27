@@ -23,6 +23,7 @@ jobs:
         run: |
           mkdir -p /tmp/_site
           cp index.html admin.html .nojekyll /tmp/_site/
+          echo "www.mpmedia.in" > /tmp/_site/CNAME
           cp -r public /tmp/_site/public
           cd /tmp/_site
           git init -b gh-pages
