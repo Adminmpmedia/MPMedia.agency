@@ -3,22 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MP Media Admin — Command Center</title>
+  <title>MP Media Admin — Full Website Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+            display: ["Space Grotesk", "Plus Jakarta Sans", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { background-color: #04040a; color: #f8fafc; }
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(16, 20, 42, 0.78) 0%, rgba(9, 11, 24, 0.92) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.08), 0 24px 60px -20px rgba(0,0,0,0.75);
+      backdrop-filter: blur(18px);
+    }
+    .glass-card {
+      background: linear-gradient(160deg, rgba(19, 24, 52, 0.7) 0%, rgba(10, 12, 26, 0.9) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      backdrop-filter: blur(14px);
+    }
+    .btn-primary-gradient {
+      background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 55%, #9333ea 100%);
+      box-shadow: 0 10px 28px -6px rgba(124, 58, 237, 0.55);
+    }
+    .btn-primary-gradient:hover {
+      background: linear-gradient(90deg, #5b52f0 0%, #8b5cf6 55%, #a855f7 100%);
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-[#04040a] text-slate-100 antialiased">
-  <div id="login-view" class="flex min-h-screen items-center justify-center px-4 py-12">
-    <div class="w-full max-w-md rounded-3xl border border-white/10 bg-[#0b1024]/90 p-8 shadow-2xl">
+<body class="min-h-screen bg-[#04040a] font-sans text-slate-100 antialiased">
+
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="flex min-h-screen items-center justify-center px-4 py-12" style="background: radial-gradient(ellipse 80% 55% at 50% 18%, rgba(109, 40, 217, 0.3), transparent 65%), #04040a;">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-8">
       <div class="mb-6 flex items-center justify-between text-xs">
-        <a href="./" class="font-semibold text-slate-300 hover:text-white">← Back to mpmedia.in</a>
+        <a href="./" class="font-semibold text-slate-300 hover:text-white">← Back to Website</a>
         <span class="rounded-full border border-violet-400/30 bg-violet-500/10 px-2.5 py-1 text-[10px] font-bold text-violet-300 uppercase">Protected</span>
       </div>
       <div class="flex items-center gap-3">
         <img src="./public/mp-media-logo.jpg" alt="MP Media Logo" class="h-11 w-11 rounded-2xl bg-white p-0.5 object-contain" />
         <div>
-          <h1 class="text-xl font-bold text-white">MP Media Admin</h1>
-          <p class="text-xs text-slate-400">Sign in with Supabase Auth</p>
+          <h1 class="font-display text-xl font-bold text-white">MP Media Admin</h1>
+          <p class="text-xs text-slate-400">Full Website, Creators &amp; Enquiries Control</p>
         </div>
       </div>
       <div id="login-error" class="mt-4 hidden rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"></div>
@@ -29,43 +68,317 @@
         </div>
         <div>
           <label class="mb-1.5 block text-xs font-semibold text-slate-300">Password</label>
-          <input id="admin-password" type="password" required placeholder="Enter password" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-3 text-sm text-white focus:border-violet-400 focus:outline-none" />
+          <input id="admin-password" type="password" required placeholder="Enter admin password" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-3 text-sm text-white focus:border-violet-400 focus:outline-none" />
         </div>
-        <button type="submit" class="w-full rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 py-3.5 text-xs font-bold tracking-wider text-white uppercase">SIGN IN TO DASHBOARD</button>
+        <button id="login-submit-btn" type="submit" class="btn-primary-gradient w-full rounded-full py-3.5 text-xs font-bold tracking-wider text-white uppercase">
+          SIGN IN TO COMMAND CENTER
+        </button>
       </form>
     </div>
   </div>
 
+  <!-- DASHBOARD VIEW -->
   <div id="dashboard-view" class="hidden">
-    <header class="border-b border-white/10 bg-[#060919]/90 px-4 py-4">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#060919]/90 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
         <div class="flex items-center gap-3">
-          <img src="./public/mp-media-logo.jpg" alt="MP Media Logo" class="h-9 w-9 rounded-xl bg-white p-0.5 object-contain" />
+          <img src="./public/mp-media-logo.jpg" alt="MP Media Logo" class="h-10 w-10 rounded-xl bg-white p-0.5 object-contain ring-1 ring-violet-400/35" />
           <div>
-            <div class="text-base font-bold text-white">MP Media Command Center</div>
-            <div id="admin-user-label" class="text-xs text-emerald-300"></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-display text-base font-bold text-white">MP Media Control Center</span>
+              <span id="admin-user-label" class="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300"></span>
+            </div>
+            <div class="text-[11px] text-slate-400">Supabase Connected • Live changes sync to homepage immediately</div>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <a href="./" class="rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-2 text-xs font-semibold text-violet-200">Live Site</a>
-          <button id="logout-btn" class="rounded-full border border-rose-400/30 bg-rose-500/10 px-4 py-2 text-xs font-semibold text-rose-200">Logout</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="refresh-btn" type="button" class="rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10">↻ Refresh</button>
+          <a href="./" target="_blank" class="rounded-full border border-violet-400/30 bg-violet-500/10 px-3.5 py-2 text-xs font-semibold text-violet-200 hover:bg-violet-500/20">Open Live Site ↗</a>
+          <button id="logout-btn" type="button" class="rounded-full border border-rose-400/25 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/20">Logout</button>
         </div>
       </div>
     </header>
-    <main class="mx-auto max-w-7xl space-y-8 px-4 py-8">
-      <section>
-        <h2 class="text-lg font-bold text-white">Brand Enquiries</h2>
-        <div id="brand-list" class="mt-3 space-y-3"></div>
+
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div id="toast" class="mb-6 hidden items-center justify-between rounded-2xl border border-emerald-400/35 bg-emerald-500/15 px-4 py-3 text-sm text-emerald-200">
+        <span id="toast-msg"></span>
+        <button type="button" onclick="document.getElementById('toast').classList.add('hidden')" class="text-xs font-bold">✕</button>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400">Exclusive Creators</div>
+          <div id="kpi-creators" class="mt-2 font-display text-3xl font-extrabold text-white">0</div>
+          <div id="kpi-creators-sub" class="mt-1 text-[11px] text-emerald-300">0 live on homepage</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400">Creator Applications</div>
+          <div id="kpi-capps" class="mt-2 font-display text-3xl font-extrabold text-white">0</div>
+          <div id="kpi-capps-sub" class="mt-1 text-[11px] text-amber-300">0 pending</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400">Brand Enquiries</div>
+          <div id="kpi-brands" class="mt-2 font-display text-3xl font-extrabold text-white">0</div>
+          <div id="kpi-brands-sub" class="mt-1 text-[11px] text-amber-300">0 pending</div>
+        </div>
+        <div class="glass-card flex flex-col justify-between rounded-2xl p-5">
+          <div class="text-xs text-slate-400">Quick Action</div>
+          <button id="open-add-creator-btn" type="button" class="btn-primary-gradient mt-3 w-full rounded-xl py-2.5 text-xs font-bold text-white">+ Add New Creator</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="mt-8 flex flex-wrap gap-2 border-b border-white/10 pb-4">
+        <button data-tab="creators" class="admin-tab btn-primary-gradient rounded-full px-4 py-2 text-xs font-bold text-white">Creators Roster (<span id="tab-count-creators">0</span>)</button>
+        <button data-tab="creator_apps" class="admin-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-slate-300 hover:text-white">Creator Applications (<span id="tab-count-capps">0</span>)</button>
+        <button data-tab="brand_apps" class="admin-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-slate-300 hover:text-white">Brand Enquiries (<span id="tab-count-brands">0</span>)</button>
+        <button data-tab="site_control" class="admin-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-slate-300 hover:text-white">⚙ Website Content &amp; Sections</button>
+      </div>
+
+      <!-- TAB 1: CREATORS ROSTER -->
+      <section id="panel-creators" class="tab-panel mt-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <input id="admin-creator-search" type="text" placeholder="Search creators by name, @handle, or niche..." class="w-full max-w-md rounded-xl border border-white/10 bg-[#050814] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-violet-400 focus:outline-none" />
+        </div>
+        <div id="creators-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
       </section>
-      <section>
-        <h2 class="text-lg font-bold text-white">Creator Applications</h2>
-        <div id="creator-app-list" class="mt-3 space-y-3"></div>
+
+      <!-- TAB 2: CREATOR APPLICATIONS -->
+      <section id="panel-creator_apps" class="tab-panel mt-6 hidden">
+        <div class="mb-4 flex flex-wrap gap-2">
+          <button data-cfilter="all" class="cfilter-btn btn-primary-gradient rounded-full px-3.5 py-1.5 text-xs font-semibold text-white">All</button>
+          <button data-cfilter="pending" class="cfilter-btn rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300">Pending</button>
+          <button data-cfilter="approved" class="cfilter-btn rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300">Approved</button>
+          <button data-cfilter="rejected" class="cfilter-btn rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300">Rejected</button>
+        </div>
+        <div id="creator-apps-list" class="space-y-4"></div>
       </section>
-      <section>
-        <h2 class="text-lg font-bold text-white">Creators Roster</h2>
-        <div id="creators-list" class="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3"></div>
+
+      <!-- TAB 3: BRAND ENQUIRIES -->
+      <section id="panel-brand_apps" class="tab-panel mt-6 hidden">
+        <div class="mb-4 flex flex-wrap gap-2">
+          <button data-bfilter="all" class="bfilter-btn btn-primary-gradient rounded-full px-3.5 py-1.5 text-xs font-semibold text-white">All</button>
+          <button data-bfilter="pending" class="bfilter-btn rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300">Pending</button>
+          <button data-bfilter="reviewed" class="bfilter-btn rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300">Reviewed</button>
+          <button data-bfilter="approved" class="bfilter-btn rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300">Approved</button>
+          <button data-bfilter="rejected" class="bfilter-btn rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300">Rejected</button>
+        </div>
+        <div id="brand-apps-list" class="space-y-4"></div>
+      </section>
+
+      <!-- TAB 4: FULL WEBSITE CONTENT & SECTION CONTROLS -->
+      <section id="panel-site_control" class="tab-panel mt-6 hidden">
+        <form id="site-settings-form" class="space-y-6">
+          <!-- Visibility Toggles -->
+          <div class="glass-panel rounded-2xl p-6">
+            <h2 class="font-display text-lg font-bold text-white">Section Visibility Controls</h2>
+            <p class="mt-1 text-xs text-slate-400">Turn sections ON or OFF across your live homepage.</p>
+            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <label class="flex items-center gap-2 rounded-xl border border-white/10 bg-[#050814] p-3 text-xs font-medium"><input id="set-announcement_enabled" type="checkbox" class="rounded" /> Announcement Bar</label>
+              <label class="flex items-center gap-2 rounded-xl border border-white/10 bg-[#050814] p-3 text-xs font-medium"><input id="set-show_about" type="checkbox" class="rounded" /> About Section</label>
+              <label class="flex items-center gap-2 rounded-xl border border-white/10 bg-[#050814] p-3 text-xs font-medium"><input id="set-show_brands" type="checkbox" class="rounded" /> Brand Partners</label>
+              <label class="flex items-center gap-2 rounded-xl border border-white/10 bg-[#050814] p-3 text-xs font-medium"><input id="set-show_creators" type="checkbox" class="rounded" /> Exclusive Creators</label>
+              <label class="flex items-center gap-2 rounded-xl border border-white/10 bg-[#050814] p-3 text-xs font-medium"><input id="set-show_services" type="checkbox" class="rounded" /> Services Section</label>
+              <label class="flex items-center gap-2 rounded-xl border border-white/10 bg-[#050814] p-3 text-xs font-medium"><input id="set-show_apply" type="checkbox" class="rounded" /> Application Forms</label>
+              <label class="flex items-center gap-2 rounded-xl border border-white/10 bg-[#050814] p-3 text-xs font-medium"><input id="set-show_contact" type="checkbox" class="rounded" /> Contact Section</label>
+            </div>
+          </div>
+
+          <!-- Announcement & Hero -->
+          <div class="glass-panel rounded-2xl p-6 space-y-4">
+            <h2 class="font-display text-lg font-bold text-white">Announcement Bar &amp; Hero Section</h2>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-300">Announcement Text</label>
+              <input id="set-announcement_text" type="text" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-300">Hero Badge</label>
+                <input id="set-hero_badge" type="text" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-300">Hero Headline</label>
+                <input id="set-hero_title" type="text" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-300">Hero Description</label>
+              <textarea id="set-hero_subtitle" rows="2" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"></textarea>
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-300">Primary Button Text</label>
+                <input id="set-hero_cta_primary" type="text" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-300">Secondary Button Text</label>
+                <input id="set-hero_cta_secondary" type="text" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Counters -->
+          <div class="glass-panel rounded-2xl p-6">
+            <h2 class="font-display text-lg font-bold text-white">Animated Stats Counters</h2>
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div class="space-y-2 rounded-xl border border-white/10 bg-[#050814] p-4">
+                <label class="block text-[11px] font-semibold text-slate-400">Stat 1 Value &amp; Label</label>
+                <input id="set-stat_1_value" type="text" class="w-full rounded-lg border border-white/10 bg-[#090d1f] px-3 py-2 text-sm font-bold text-white" />
+                <input id="set-stat_1_label" type="text" class="w-full rounded-lg border border-white/10 bg-[#090d1f] px-3 py-2 text-xs text-slate-200" />
+              </div>
+              <div class="space-y-2 rounded-xl border border-white/10 bg-[#050814] p-4">
+                <label class="block text-[11px] font-semibold text-slate-400">Stat 2 Value &amp; Label</label>
+                <input id="set-stat_2_value" type="text" class="w-full rounded-lg border border-white/10 bg-[#090d1f] px-3 py-2 text-sm font-bold text-white" />
+                <input id="set-stat_2_label" type="text" class="w-full rounded-lg border border-white/10 bg-[#090d1f] px-3 py-2 text-xs text-slate-200" />
+              </div>
+              <div class="space-y-2 rounded-xl border border-white/10 bg-[#050814] p-4">
+                <label class="block text-[11px] font-semibold text-slate-400">Stat 3 Value &amp; Label</label>
+                <input id="set-stat_3_value" type="text" class="w-full rounded-lg border border-white/10 bg-[#090d1f] px-3 py-2 text-sm font-bold text-white" />
+                <input id="set-stat_3_label" type="text" class="w-full rounded-lg border border-white/10 bg-[#090d1f] px-3 py-2 text-xs text-slate-200" />
+              </div>
+            </div>
+          </div>
+
+          <!-- About & Contact -->
+          <div class="glass-panel rounded-2xl p-6 space-y-4">
+            <h2 class="font-display text-lg font-bold text-white">About Section &amp; Contact Info</h2>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-300">About Heading</label>
+              <input id="set-about_title" type="text" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-300">About Description</label>
+              <textarea id="set-about_description" rows="2" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"></textarea>
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-300">Business Gmail</label>
+                <input id="set-contact_email" type="email" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-300">WhatsApp Display</label>
+                <input id="set-whatsapp_display" type="text" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-300">WhatsApp Link Digits</label>
+                <input id="set-whatsapp_number" type="text" class="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Partners Editor -->
+          <div class="glass-panel rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display text-lg font-bold text-white">Brand Partners Manager</h2>
+                <p class="text-xs text-slate-400">Add, edit, or delete featured brand partner cards.</p>
+              </div>
+              <button id="add-brand-partner-btn" type="button" class="rounded-full border border-violet-400/35 bg-violet-500/15 px-4 py-2 text-xs font-bold text-violet-200 hover:bg-violet-500/25">+ Add Brand Card</button>
+            </div>
+            <div id="brand-partners-editor" class="mt-4 space-y-3"></div>
+          </div>
+
+          <!-- Services Editor -->
+          <div class="glass-panel rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display text-lg font-bold text-white">Services Manager</h2>
+                <p class="text-xs text-slate-400">Add, edit, or delete services shown on the homepage.</p>
+              </div>
+              <button id="add-service-btn" type="button" class="rounded-full border border-violet-400/35 bg-violet-500/15 px-4 py-2 text-xs font-bold text-violet-200 hover:bg-violet-500/25">+ Add Service</button>
+            </div>
+            <div id="services-editor" class="mt-4 space-y-3"></div>
+          </div>
+
+          <div class="sticky bottom-4 z-30 flex justify-end">
+            <button id="save-settings-btn" type="submit" class="btn-primary-gradient rounded-full px-8 py-3.5 text-xs font-bold tracking-wider text-white uppercase shadow-2xl">
+              Save &amp; Publish All Website Changes
+            </button>
+          </div>
+        </form>
       </section>
     </main>
+  </div>
+
+  <!-- ADD / EDIT CREATOR MODAL -->
+  <div id="creator-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass-panel max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 sm:p-7">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <h2 id="modal-title" class="font-display text-xl font-bold text-white">Add Creator</h2>
+        <button id="close-modal-btn" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white">✕</button>
+      </div>
+
+      <form id="creator-modal-form" class="mt-5 space-y-4">
+        <input id="cm-id" type="hidden" />
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-300">Creator Name *</label>
+            <input id="cm-name" type="text" required placeholder="e.g. Suhail Khan" class="w-full rounded-xl border border-white/10 bg-[#050814] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-300">Instagram Handle *</label>
+            <input id="cm-handle" type="text" required placeholder="@bytepilot.ai" class="w-full rounded-xl border border-white/10 bg-[#050814] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-300">Niche *</label>
+            <input id="cm-niche" type="text" required placeholder="e.g. AI Tools" class="w-full rounded-xl border border-white/10 bg-[#050814] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-300">Status</label>
+            <select id="cm-status" class="w-full rounded-xl border border-white/10 bg-[#050814] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none">
+              <option value="approved">Approved (Live on Site)</option>
+              <option value="paused">Paused (Hidden)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-300">Instagram Followers *</label>
+            <input id="cm-followers" type="text" required placeholder="e.g. 150K" class="w-full rounded-xl border border-white/10 bg-[#050814] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-300">Engagement Rate</label>
+            <input id="cm-er" type="text" placeholder="7.2%" class="w-full rounded-xl border border-white/10 bg-[#050814] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300">Instagram Profile URL *</label>
+          <input id="cm-ig-url" type="url" required placeholder="https://www.instagram.com/..." class="w-full rounded-xl border border-white/10 bg-[#050814] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300">Avatar Photo URL (or pick DP 1–9)</label>
+          <div class="flex gap-2">
+            <input id="cm-avatar" type="text" placeholder="/avatars/dp-1.jpg" class="flex-1 rounded-xl border border-white/10 bg-[#050814] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none" />
+            <select id="cm-avatar-preset" class="rounded-xl border border-white/10 bg-[#050814] px-3 py-2 text-xs text-white">
+              <option value="">Preset DP...</option>
+              <option value="/avatars/dp-1.jpg">DP 1</option>
+              <option value="/avatars/dp-2.jpg">DP 2</option>
+              <option value="/avatars/dp-3.jpg">DP 3</option>
+              <option value="/avatars/dp-4.jpg">DP 4</option>
+              <option value="/avatars/dp-5.jpg">DP 5</option>
+              <option value="/avatars/dp-6.jpg">DP 6</option>
+              <option value="/avatars/dp-7.jpg">DP 7</option>
+              <option value="/avatars/dp-8.jpg">DP 8</option>
+              <option value="/avatars/dp-9.jpg">DP 9</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300">Short Bio *</label>
+          <textarea id="cm-bio" rows="3" required class="w-full rounded-xl border border-white/10 bg-[#050814] px-3.5 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"></textarea>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-slate-300">
+          <input id="cm-featured" type="checkbox" checked class="rounded" /> Feature creator at the top
+        </label>
+        <div class="flex justify-end gap-3 pt-2">
+          <button id="cancel-modal-btn" type="button" class="rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold text-slate-300 hover:bg-white/5">Cancel</button>
+          <button id="save-creator-btn" type="submit" class="btn-primary-gradient rounded-full px-6 py-2.5 text-xs font-bold text-white">Save Creator</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script>
@@ -74,47 +387,493 @@
       "sb_publishable_W4aAaRCZEetzjDprZtKJQw_TTJDIWbX"
     );
 
+    let creators = [];
+    let creatorApps = [];
+    let brandApps = [];
+    let siteSettings = null;
+    let brandPartnersDraft = [];
+    let servicesDraft = [];
+    let creatorFilter = "all";
+    let brandFilter = "all";
+
     function esc(v) {
       return String(v ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    async function loadDashboard(user) {
-      document.getElementById("login-view").classList.add("hidden");
-      document.getElementById("dashboard-view").classList.remove("hidden");
-      document.getElementById("admin-user-label").textContent = "Authenticated: " + user.email;
+    function parseMetric(label) {
+      const cleaned = String(label || "").trim().toUpperCase().replace(/,/g, "");
+      const m = cleaned.match(/^([\d.]+)\s*([KMB])?$/);
+      if (!m) return parseInt(cleaned.replace(/[^\d]/g, ""), 10) || 0;
+      const n = parseFloat(m[1]) || 0;
+      if (m[2] === "K") return Math.round(n * 1000);
+      if (m[2] === "M") return Math.round(n * 1000000);
+      if (m[2] === "B") return Math.round(n * 1000000000);
+      return Math.round(n);
+    }
 
-      const [{ data: brands }, { data: capps }, { data: creators }] = await Promise.all([
-        sb.from("brand_applications").select("*").order("created_at", { ascending: false }),
+    function avatarSrc(url) {
+      if (!url) return "./public/avatars/dp-1.jpg";
+      if (url.startsWith("/avatars/")) return "./public" + url;
+      return url;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      t.classList.remove("hidden");
+      t.classList.add("flex");
+      setTimeout(() => { t.classList.add("hidden"); t.classList.remove("flex"); }, 3500);
+    }
+
+    async function loadAllData() {
+      const [cRes, caRes, baRes, sRes] = await Promise.all([
+        sb.from("creators").select("*").order("featured", { ascending: false }).order("instagram_followers_count", { ascending: false }),
         sb.from("creator_applications").select("*").order("created_at", { ascending: false }),
-        sb.from("creators").select("*").order("instagram_followers_count", { ascending: false })
+        sb.from("brand_applications").select("*").order("created_at", { ascending: false }),
+        sb.from("site_settings").select("*").eq("id", "main").single()
       ]);
 
-      document.getElementById("brand-list").innerHTML = (brands || []).map((b) => `
-        <div class="rounded-2xl border border-white/10 bg-[#0b1024] p-4">
-          <div class="flex flex-wrap justify-between gap-2">
-            <div><strong class="text-white">${esc(b.company_name)}</strong> • <span class="text-xs text-slate-400">${esc(b.full_name)} (${esc(b.work_email)}) • WhatsApp: ${esc(b.whatsapp)}</span></div>
-            <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs text-emerald-300">${esc(b.budget_range)}</span>
-          </div>
-          <p class="mt-2 text-xs text-slate-300">${esc(b.objectives)}</p>
-        </div>
-      `).join("") || '<p class="text-xs text-slate-400">No brand enquiries yet.</p>';
+      creators = cRes.data || [];
+      creatorApps = caRes.data || [];
+      brandApps = baRes.data || [];
+      siteSettings = sRes.data || null;
 
-      document.getElementById("creator-app-list").innerHTML = (capps || []).map((c) => `
-        <div class="rounded-2xl border border-white/10 bg-[#0b1024] p-4">
-          <div class="flex flex-wrap justify-between gap-2">
-            <div><strong class="text-white">${esc(c.channel_name)}</strong> (${esc(c.niche)}) • <span class="text-xs text-slate-400">${esc(c.full_name)} • ${esc(c.email)} • WhatsApp: ${esc(c.whatsapp)}</span></div>
-            <span class="text-xs text-violet-300">IG: ${esc(c.instagram_followers)}</span>
-          </div>
-          <p class="mt-2 text-xs text-slate-300">${esc(c.bio_and_rates)}</p>
-        </div>
-      `).join("") || '<p class="text-xs text-slate-400">No creator applications yet.</p>';
+      updateKpis();
+      renderCreators();
+      renderCreatorApps();
+      renderBrandApps();
+      populateSettingsForm();
+    }
 
-      document.getElementById("creators-list").innerHTML = (creators || []).map((cr) => `
-        <div class="rounded-2xl border border-white/10 bg-[#0b1024] p-4">
-          <strong class="text-white">${esc(cr.name)}</strong> <span class="text-xs text-slate-400">${esc(cr.handle)}</span>
-          <div class="mt-1 text-xs text-violet-300">${esc(cr.niche)} • ${esc(cr.instagram_followers)}</div>
+    function updateKpis() {
+      const liveCreators = creators.filter((c) => c.status === "approved").length;
+      const pendingCApps = creatorApps.filter((a) => a.status === "pending").length;
+      const pendingBApps = brandApps.filter((b) => b.status === "pending").length;
+
+      document.getElementById("kpi-creators").textContent = creators.length;
+      document.getElementById("kpi-creators-sub").textContent = `${liveCreators} live on homepage`;
+      document.getElementById("kpi-capps").textContent = creatorApps.length;
+      document.getElementById("kpi-capps-sub").textContent = `${pendingCApps} awaiting review`;
+      document.getElementById("kpi-brands").textContent = brandApps.length;
+      document.getElementById("kpi-brands-sub").textContent = `${pendingBApps} pending review`;
+
+      document.getElementById("tab-count-creators").textContent = creators.length;
+      document.getElementById("tab-count-capps").textContent = creatorApps.length;
+      document.getElementById("tab-count-brands").textContent = brandApps.length;
+    }
+
+    function renderCreators() {
+      const q = document.getElementById("admin-creator-search").value.trim().toLowerCase();
+      const filtered = creators.filter((c) => !q || c.name.toLowerCase().includes(q) || c.handle.toLowerCase().includes(q) || c.niche.toLowerCase().includes(q));
+      const grid = document.getElementById("creators-grid");
+      grid.innerHTML = filtered.map((c) => `
+        <div class="glass-card flex flex-col justify-between rounded-2xl p-5">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <img src="${esc(avatarSrc(c.avatar_url))}" alt="${esc(c.name)}" class="h-12 w-12 rounded-xl border border-white/15 object-cover" />
+                <div>
+                  <h3 class="font-display text-base font-bold text-white">${esc(c.name)}</h3>
+                  <p class="text-xs text-slate-400">${esc(c.handle)}</p>
+                </div>
+              </div>
+              <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${c.status === "approved" ? "border border-emerald-400/30 bg-emerald-500/15 text-emerald-300" : "border border-amber-400/30 bg-amber-500/15 text-amber-300"}">${esc(c.status)}</span>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
+              <span class="rounded-full bg-violet-500/15 px-2.5 py-0.5 text-violet-200">${esc(c.niche)}</span>
+              <span class="rounded-full bg-white/5 px-2.5 py-0.5 text-slate-300">IG: ${esc(c.instagram_followers)}</span>
+              <span class="rounded-full bg-white/5 px-2.5 py-0.5 text-slate-300">${esc(c.engagement_rate)} ER</span>
+            </div>
+            <p class="mt-3 line-clamp-2 text-xs text-slate-300">${esc(c.bio)}</p>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3.5">
+            <button type="button" onclick="openEditCreator('${esc(c.id)}')" class="flex-1 rounded-xl border border-white/15 bg-white/5 py-2 text-xs font-semibold text-white hover:bg-white/10">Edit</button>
+            <button type="button" onclick="toggleCreatorStatus('${esc(c.id)}', '${c.status === "approved" ? "paused" : "approved"}')" class="rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/20">${c.status === "approved" ? "Pause" : "Activate"}</button>
+            <button type="button" onclick="deleteCreator('${esc(c.id)}', '${esc(c.name)}')" class="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20">Delete</button>
+          </div>
+        </div>
+      `).join("") || '<div class="glass-card col-span-3 rounded-2xl p-8 text-center text-sm text-slate-400">No creators found.</div>';
+    }
+
+    function renderCreatorApps() {
+      const list = creatorFilter === "all" ? creatorApps : creatorApps.filter((a) => a.status === creatorFilter);
+      const container = document.getElementById("creator-apps-list");
+      container.innerHTML = list.map((a) => `
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-display text-lg font-bold text-white">${esc(a.channel_name)}</h3>
+                <span class="rounded-full bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-violet-200">${esc(a.niche)}</span>
+                <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${a.status === "approved" ? "bg-emerald-500/15 text-emerald-300" : a.status === "rejected" ? "bg-rose-500/15 text-rose-300" : "bg-amber-500/15 text-amber-300"}">${esc(a.status)}</span>
+              </div>
+              <p class="mt-1 text-xs text-slate-400">Applicant: <strong class="text-slate-200">${esc(a.full_name)}</strong> • ${esc(a.email)} • WhatsApp: <strong class="text-emerald-300">${esc(a.whatsapp)}</strong></p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="rounded-lg border border-white/10 bg-[#050814] px-3 py-1.5">Instagram: <strong class="text-white">${esc(a.instagram_followers)}</strong></span>
+              ${a.instagram_url ? `<a href="${esc(a.instagram_url)}" target="_blank" class="rounded-lg border border-fuchsia-400/30 bg-fuchsia-500/10 px-3 py-1.5 text-fuchsia-200">IG Profile ↗</a>` : ""}
+            </div>
+          </div>
+          <p class="mt-3 rounded-xl border border-white/5 bg-[#050814]/80 p-3.5 text-xs leading-relaxed text-slate-300">${esc(a.bio_and_rates)}</p>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <input id="cnote-${esc(a.id)}" type="text" value="${esc(a.admin_notes || "")}" placeholder="Internal admin notes..." class="flex-1 min-w-[200px] rounded-xl border border-white/10 bg-[#050814] px-3 py-2 text-xs text-white focus:border-violet-400 focus:outline-none" />
+            <button type="button" onclick="saveCreatorAppNote('${esc(a.id)}')" class="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10">Save Note</button>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-2.5">
+            ${a.status !== "approved" ? `<button type="button" onclick="decideCreatorApp('${esc(a.id)}', 'approved', true)" class="rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-4 py-2 text-xs font-bold text-emerald-200 hover:bg-emerald-500/25">✓ Approve &amp; Publish to Website</button>` : ""}
+            ${a.status !== "rejected" ? `<button type="button" onclick="decideCreatorApp('${esc(a.id)}', 'rejected', false)" class="rounded-xl border border-amber-400/35 bg-amber-500/10 px-4 py-2 text-xs font-bold text-amber-200 hover:bg-amber-500/20">✕ Reject</button>` : ""}
+            <a href="mailto:${esc(a.email)}?subject=MP%20Media%20Creator%20Application" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10">Reply Gmail</a>
+            ${a.whatsapp ? `<a href="https://wa.me/${esc(a.whatsapp.replace(/[^\d]/g, ""))}" target="_blank" class="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-200">WhatsApp ↗</a>` : ""}
+            <button type="button" onclick="deleteCreatorApp('${esc(a.id)}')" class="ml-auto rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20">Delete</button>
+          </div>
+        </div>
+      `).join("") || '<div class="glass-card rounded-2xl p-10 text-center text-sm text-slate-400">No creator applications in this view.</div>';
+    }
+
+    function renderBrandApps() {
+      const list = brandFilter === "all" ? brandApps : brandApps.filter((b) => b.status === brandFilter);
+      const container = document.getElementById("brand-apps-list");
+      container.innerHTML = list.map((b) => `
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-display text-lg font-bold text-white">${esc(b.company_name)}</h3>
+                <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">${esc(b.budget_range)}</span>
+              </div>
+              <p class="mt-1 text-xs text-slate-400">Contact: <strong class="text-slate-200">${esc(b.full_name)}</strong> • ${esc(b.work_email)} • WhatsApp: <strong class="text-emerald-300">${esc(b.whatsapp)}</strong> ${b.website_url ? `• <a href="${esc(b.website_url)}" target="_blank" class="text-violet-300 underline">${esc(b.website_url)}</a>` : ""}</p>
+            </div>
+            <select onchange="updateBrandStatus('${esc(b.id)}', this.value)" class="rounded-xl border border-white/15 bg-[#050814] px-3 py-1.5 text-xs font-semibold text-white">
+              <option value="pending" ${b.status === "pending" ? "selected" : ""}>Pending</option>
+              <option value="reviewed" ${b.status === "reviewed" ? "selected" : ""}>Reviewed</option>
+              <option value="approved" ${b.status === "approved" ? "selected" : ""}>Approved</option>
+              <option value="rejected" ${b.status === "rejected" ? "selected" : ""}>Rejected</option>
+            </select>
+          </div>
+          <p class="mt-3 rounded-xl border border-white/5 bg-[#050814]/80 p-3.5 text-xs leading-relaxed text-slate-300">${esc(b.objectives)}</p>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <input id="bnote-${esc(b.id)}" type="text" value="${esc(b.admin_notes || "")}" placeholder="Internal admin notes..." class="flex-1 min-w-[200px] rounded-xl border border-white/10 bg-[#050814] px-3 py-2 text-xs text-white focus:border-violet-400 focus:outline-none" />
+            <button type="button" onclick="saveBrandNote('${esc(b.id)}')" class="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10">Save Note</button>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-2.5">
+            <a href="mailto:${esc(b.work_email)}?subject=MP%20Media%20x%20${encodeURIComponent(b.company_name)}" class="rounded-xl border border-violet-400/35 bg-violet-500/15 px-4 py-2 text-xs font-bold text-violet-200 hover:bg-violet-500/25">Reply via Gmail</a>
+            ${b.whatsapp ? `<a href="https://wa.me/${esc(b.whatsapp.replace(/[^\d]/g, ""))}" target="_blank" class="rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-200">WhatsApp ↗</a>` : ""}
+            <button type="button" onclick="deleteBrandApp('${esc(b.id)}')" class="ml-auto rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20">Delete</button>
+          </div>
+        </div>
+      `).join("") || '<div class="glass-card rounded-2xl p-10 text-center text-sm text-slate-400">No brand enquiries in this view.</div>';
+    }
+
+    function populateSettingsForm() {
+      if (!siteSettings) return;
+      const boolFields = ["announcement_enabled", "show_about", "show_brands", "show_creators", "show_services", "show_apply", "show_contact"];
+      boolFields.forEach((f) => { document.getElementById("set-" + f).checked = Boolean(siteSettings[f]); });
+
+      const textFields = [
+        "announcement_text", "hero_badge", "hero_title", "hero_subtitle", "hero_cta_primary", "hero_cta_secondary",
+        "stat_1_value", "stat_1_label", "stat_2_value", "stat_2_label", "stat_3_value", "stat_3_label",
+        "about_title", "about_description", "contact_email", "whatsapp_display", "whatsapp_number"
+      ];
+      textFields.forEach((f) => { document.getElementById("set-" + f).value = siteSettings[f] || ""; });
+
+      brandPartnersDraft = Array.isArray(siteSettings.brand_partners) ? JSON.parse(JSON.stringify(siteSettings.brand_partners)) : [];
+      servicesDraft = Array.isArray(siteSettings.services) ? JSON.parse(JSON.stringify(siteSettings.services)) : [];
+      renderBrandPartnersEditor();
+      renderServicesEditor();
+    }
+
+    function renderBrandPartnersEditor() {
+      document.getElementById("brand-partners-editor").innerHTML = brandPartnersDraft.map((bp, i) => `
+        <div class="grid grid-cols-1 gap-2 rounded-xl border border-white/10 bg-[#050814] p-3.5 sm:grid-cols-12">
+          <input data-bp="${i}" data-k="name" value="${esc(bp.name)}" placeholder="Brand Name" class="bp-input sm:col-span-2 rounded-lg border border-white/10 bg-[#090d1f] px-3 py-2 text-xs text-white" />
+          <input data-bp="${i}" data-k="monogram" value="${esc(bp.monogram)}" placeholder="Logo Text" class="bp-input sm:col-span-1 rounded-lg border border-white/10 bg-[#090d1f] px-2 py-2 text-xs text-white text-center" />
+          <input data-bp="${i}" data-k="category" value="${esc(bp.category)}" placeholder="Category" class="bp-input sm:col-span-2 rounded-lg border border-white/10 bg-[#090d1f] px-3 py-2 text-xs text-white" />
+          <input data-bp="${i}" data-k="metric" value="${esc(bp.metric)}" placeholder="Metric" class="bp-input sm:col-span-2 rounded-lg border border-white/10 bg-[#090d1f] px-3 py-2 text-xs text-white" />
+          <input data-bp="${i}" data-k="description" value="${esc(bp.description)}" placeholder="Description" class="bp-input sm:col-span-4 rounded-lg border border-white/10 bg-[#090d1f] px-3 py-2 text-xs text-white" />
+          <button type="button" onclick="removeBrandPartner(${i})" class="sm:col-span-1 rounded-lg border border-rose-500/30 bg-rose-500/10 py-2 text-xs font-bold text-rose-300">✕</button>
         </div>
       `).join("");
+      document.querySelectorAll(".bp-input").forEach((el) => {
+        el.addEventListener("input", (e) => {
+          const i = Number(e.target.dataset.bp);
+          brandPartnersDraft[i][e.target.dataset.k] = e.target.value;
+        });
+      });
+    }
+
+    function renderServicesEditor() {
+      document.getElementById("services-editor").innerHTML = servicesDraft.map((sv, i) => `
+        <div class="grid grid-cols-1 gap-2 rounded-xl border border-white/10 bg-[#050814] p-3.5 sm:grid-cols-12">
+          <input data-sv="${i}" data-k="title" value="${esc(sv.title)}" placeholder="Service Title" class="sv-input sm:col-span-4 rounded-lg border border-white/10 bg-[#090d1f] px-3 py-2 text-xs font-semibold text-white" />
+          <input data-sv="${i}" data-k="description" value="${esc(sv.description)}" placeholder="Service Description" class="sv-input sm:col-span-7 rounded-lg border border-white/10 bg-[#090d1f] px-3 py-2 text-xs text-white" />
+          <button type="button" onclick="removeService(${i})" class="sm:col-span-1 rounded-lg border border-rose-500/30 bg-rose-500/10 py-2 text-xs font-bold text-rose-300">✕</button>
+        </div>
+      `).join("");
+      document.querySelectorAll(".sv-input").forEach((el) => {
+        el.addEventListener("input", (e) => {
+          const i = Number(e.target.dataset.sv);
+          servicesDraft[i][e.target.dataset.k] = e.target.value;
+        });
+      });
+    }
+
+    window.removeBrandPartner = (i) => { brandPartnersDraft.splice(i, 1); renderBrandPartnersEditor(); };
+    window.removeService = (i) => { servicesDraft.splice(i, 1); renderServicesEditor(); };
+
+    document.getElementById("add-brand-partner-btn").addEventListener("click", () => {
+      brandPartnersDraft.push({ name: "New Brand", monogram: "NB", category: "SaaS", metric: "3x ROAS", description: "Strategic creator partnership." });
+      renderBrandPartnersEditor();
+    });
+    document.getElementById("add-service-btn").addEventListener("click", () => {
+      servicesDraft.push({ title: "New Service", description: "High-converting tech creator campaign." });
+      renderServicesEditor();
+    });
+
+    // Creator Modal Handlers
+    function openModal() {
+      const m = document.getElementById("creator-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+    function closeModal() {
+      const m = document.getElementById("creator-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    document.getElementById("open-add-creator-btn").addEventListener("click", () => {
+      document.getElementById("modal-title").textContent = "Add New Exclusive Creator";
+      document.getElementById("cm-id").value = "";
+      document.getElementById("cm-name").value = "";
+      document.getElementById("cm-handle").value = "";
+      document.getElementById("cm-niche").value = "AI Tools";
+      document.getElementById("cm-status").value = "approved";
+      document.getElementById("cm-followers").value = "";
+      document.getElementById("cm-er").value = "7.0%";
+      document.getElementById("cm-ig-url").value = "";
+      document.getElementById("cm-avatar").value = `/avatars/dp-${(creators.length % 9) + 1}.jpg`;
+      document.getElementById("cm-bio").value = "";
+      document.getElementById("cm-featured").checked = true;
+      openModal();
+    });
+
+    window.openEditCreator = (id) => {
+      const c = creators.find((x) => x.id === id);
+      if (!c) return;
+      document.getElementById("modal-title").textContent = "Edit Creator Profile";
+      document.getElementById("cm-id").value = c.id;
+      document.getElementById("cm-name").value = c.name;
+      document.getElementById("cm-handle").value = c.handle;
+      document.getElementById("cm-niche").value = c.niche;
+      document.getElementById("cm-status").value = c.status;
+      document.getElementById("cm-followers").value = c.instagram_followers;
+      document.getElementById("cm-er").value = c.engagement_rate;
+      document.getElementById("cm-ig-url").value = c.instagram_url;
+      document.getElementById("cm-avatar").value = c.avatar_url;
+      document.getElementById("cm-bio").value = c.bio;
+      document.getElementById("cm-featured").checked = Boolean(c.featured);
+      openModal();
+    };
+
+    document.getElementById("cm-avatar-preset").addEventListener("change", (e) => {
+      if (e.target.value) document.getElementById("cm-avatar").value = e.target.value;
+    });
+    document.getElementById("close-modal-btn").addEventListener("click", closeModal);
+    document.getElementById("cancel-modal-btn").addEventListener("click", closeModal);
+
+    document.getElementById("creator-modal-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("cm-id").value;
+      const followers = document.getElementById("cm-followers").value.trim();
+      const payload = {
+        name: document.getElementById("cm-name").value.trim(),
+        handle: document.getElementById("cm-handle").value.trim(),
+        niche: document.getElementById("cm-niche").value.trim(),
+        status: document.getElementById("cm-status").value,
+        instagram_followers: followers,
+        instagram_followers_count: parseMetric(followers),
+        engagement_rate: document.getElementById("cm-er").value.trim() || "6.5%",
+        instagram_url: document.getElementById("cm-ig-url").value.trim(),
+        avatar_url: document.getElementById("cm-avatar").value.trim() || "/avatars/dp-1.jpg",
+        bio: document.getElementById("cm-bio").value.trim(),
+        featured: document.getElementById("cm-featured").checked,
+        updated_at: new Date().toISOString()
+      };
+
+      const res = id
+        ? await sb.from("creators").update(payload).eq("id", id)
+        : await sb.from("creators").insert({ ...payload, youtube_url: "", youtube_subscribers: "", youtube_subscribers_count: 0, location: "India" });
+
+      if (res.error) {
+        alert("Error: " + res.error.message);
+        return;
+      }
+      closeModal();
+      await loadAllData();
+      showToast(id ? "Creator updated in Supabase!" : "New creator added to live website!");
+    });
+
+    window.toggleCreatorStatus = async (id, nextStatus) => {
+      const { error } = await sb.from("creators").update({ status: nextStatus, updated_at: new Date().toISOString() }).eq("id", id);
+      if (error) return alert(error.message);
+      await loadAllData();
+      showToast(`Creator status updated to ${nextStatus}.`);
+    };
+
+    window.deleteCreator = async (id, name) => {
+      if (!confirm(`Delete creator "${name}" from MP Media?`)) return;
+      const { error } = await sb.from("creators").delete().eq("id", id);
+      if (error) return alert(error.message);
+      await loadAllData();
+      showToast(`Deleted creator ${name}.`);
+    };
+
+    // Creator Applications Actions
+    window.decideCreatorApp = async (id, status, publishToRoster) => {
+      const app = creatorApps.find((x) => x.id === id);
+      const { error } = await sb.from("creator_applications").update({ status }).eq("id", id);
+      if (error) return alert(error.message);
+
+      if (status === "approved" && publishToRoster && app) {
+        const cleanHandle = "@" + (app.channel_name || app.full_name).toLowerCase().replace(/[^a-z0-9._]/g, "");
+        await sb.from("creators").insert({
+          name: app.channel_name || app.full_name,
+          handle: cleanHandle,
+          niche: app.niche,
+          bio: app.bio_and_rates,
+          avatar_url: app.avatar_url || "/avatars/dp-1.jpg",
+          youtube_url: "",
+          youtube_subscribers: "",
+          youtube_subscribers_count: 0,
+          instagram_url: app.instagram_url || "",
+          instagram_followers: app.instagram_followers || "0",
+          instagram_followers_count: parseMetric(app.instagram_followers),
+          engagement_rate: "6.5%",
+          location: "India",
+          featured: true,
+          status: "approved"
+        });
+      }
+      await loadAllData();
+      showToast(status === "approved" ? "Approved & published creator to homepage!" : "Creator application rejected.");
+    };
+
+    window.saveCreatorAppNote = async (id) => {
+      const note = document.getElementById("cnote-" + id).value;
+      const { error } = await sb.from("creator_applications").update({ admin_notes: note }).eq("id", id);
+      if (error) return alert(error.message);
+      showToast("Creator application note saved.");
+    };
+
+    window.deleteCreatorApp = async (id) => {
+      if (!confirm("Delete this creator application?")) return;
+      const { error } = await sb.from("creator_applications").delete().eq("id", id);
+      if (error) return alert(error.message);
+      await loadAllData();
+      showToast("Creator application deleted.");
+    };
+
+    // Brand Enquiries Actions
+    window.updateBrandStatus = async (id, status) => {
+      const { error } = await sb.from("brand_applications").update({ status }).eq("id", id);
+      if (error) return alert(error.message);
+      await loadAllData();
+      showToast(`Brand enquiry marked as ${status}.`);
+    };
+
+    window.saveBrandNote = async (id) => {
+      const note = document.getElementById("bnote-" + id).value;
+      const { error } = await sb.from("brand_applications").update({ admin_notes: note }).eq("id", id);
+      if (error) return alert(error.message);
+      showToast("Brand enquiry note saved.");
+    };
+
+    window.deleteBrandApp = async (id) => {
+      if (!confirm("Delete this brand enquiry?")) return;
+      const { error } = await sb.from("brand_applications").delete().eq("id", id);
+      if (error) return alert(error.message);
+      await loadAllData();
+      showToast("Brand enquiry deleted.");
+    };
+
+    // Save Website Settings
+    document.getElementById("site-settings-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        id: "main",
+        announcement_enabled: document.getElementById("set-announcement_enabled").checked,
+        show_about: document.getElementById("set-show_about").checked,
+        show_brands: document.getElementById("set-show_brands").checked,
+        show_creators: document.getElementById("set-show_creators").checked,
+        show_services: document.getElementById("set-show_services").checked,
+        show_apply: document.getElementById("set-show_apply").checked,
+        show_contact: document.getElementById("set-show_contact").checked,
+        announcement_text: document.getElementById("set-announcement_text").value.trim(),
+        hero_badge: document.getElementById("set-hero_badge").value.trim(),
+        hero_title: document.getElementById("set-hero_title").value.trim(),
+        hero_subtitle: document.getElementById("set-hero_subtitle").value.trim(),
+        hero_cta_primary: document.getElementById("set-hero_cta_primary").value.trim(),
+        hero_cta_secondary: document.getElementById("set-hero_cta_secondary").value.trim(),
+        stat_1_value: document.getElementById("set-stat_1_value").value.trim(),
+        stat_1_label: document.getElementById("set-stat_1_label").value.trim(),
+        stat_2_value: document.getElementById("set-stat_2_value").value.trim(),
+        stat_2_label: document.getElementById("set-stat_2_label").value.trim(),
+        stat_3_value: document.getElementById("set-stat_3_value").value.trim(),
+        stat_3_label: document.getElementById("set-stat_3_label").value.trim(),
+        about_title: document.getElementById("set-about_title").value.trim(),
+        about_description: document.getElementById("set-about_description").value.trim(),
+        contact_email: document.getElementById("set-contact_email").value.trim(),
+        whatsapp_display: document.getElementById("set-whatsapp_display").value.trim(),
+        whatsapp_number: document.getElementById("set-whatsapp_number").value.trim(),
+        brand_partners: brandPartnersDraft,
+        services: servicesDraft,
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await sb.from("site_settings").upsert(payload);
+      if (error) return alert("Save failed: " + error.message);
+      await loadAllData();
+      showToast("All website content, branding & section controls published live!");
+    });
+
+    // Tabs & Filters
+    document.querySelectorAll(".admin-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab").forEach((b) => {
+          b.className = "admin-tab rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-slate-300 hover:text-white";
+        });
+        btn.className = "admin-tab btn-primary-gradient rounded-full px-4 py-2 text-xs font-bold text-white";
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+        document.getElementById("panel-" + btn.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    document.querySelectorAll(".cfilter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        creatorFilter = btn.dataset.cfilter;
+        document.querySelectorAll(".cfilter-btn").forEach((b) => (b.className = "cfilter-btn rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300"));
+        btn.className = "cfilter-btn btn-primary-gradient rounded-full px-3.5 py-1.5 text-xs font-semibold text-white";
+        renderCreatorApps();
+      });
+    });
+
+    document.querySelectorAll(".bfilter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        brandFilter = btn.dataset.bfilter;
+        document.querySelectorAll(".bfilter-btn").forEach((b) => (b.className = "bfilter-btn rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300"));
+        btn.className = "bfilter-btn btn-primary-gradient rounded-full px-3.5 py-1.5 text-xs font-semibold text-white";
+        renderBrandApps();
+      });
+    });
+
+    document.getElementById("admin-creator-search").addEventListener("input", renderCreators);
+    document.getElementById("refresh-btn").addEventListener("click", () => { loadAllData(); showToast("Synced latest data from Supabase."); });
+
+    // Auth
+    function enterDashboard(user) {
+      document.getElementById("login-view").classList.add("hidden");
+      document.getElementById("dashboard-view").classList.remove("hidden");
+      document.getElementById("admin-user-label").textContent = user.email;
+      loadAllData();
     }
 
     document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
@@ -129,7 +888,7 @@
         errBox.classList.remove("hidden");
         return;
       }
-      loadDashboard(data.user);
+      enterDashboard(data.user);
     });
 
     document.getElementById("logout-btn").addEventListener("click", async () => {
@@ -139,7 +898,7 @@
 
     sb.auth.getUser().then(({ data }) => {
       if (data?.user?.app_metadata?.role === "admin") {
-        loadDashboard(data.user);
+        enterDashboard(data.user);
       }
     });
   </script>

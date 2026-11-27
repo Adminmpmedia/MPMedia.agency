@@ -159,3 +159,55 @@ create policy "Admins can delete creator applications"
   on public.creator_applications for delete
   to authenticated
   using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+-- 4. Live Website Content & Section Settings
+create table if not exists public.site_settings (
+  id text primary key default 'main',
+  announcement_enabled boolean not null default true,
+  announcement_text text not null default 'Exclusive Representation: 45+ Vetted Tech, AI Tools & SaaS Creators • mpmedia.in',
+  hero_badge text not null default 'TECH, AI TOOLS, SAAS & SOFTWARE INFLUENCER AGENCY',
+  hero_title text not null default 'Where Great Creators Shape Tech',
+  hero_subtitle text not null default 'At MP Media, we connect high-growth AI tools, SaaS, and software brands with 45+ standout tech influencers to run authentic creator campaigns built for measurable adoption.',
+  hero_cta_primary text not null default 'JOIN AS CREATOR / BRAND →',
+  hero_cta_secondary text not null default 'EXPLORE TALENTS LIST',
+  stat_1_value text not null default '45+',
+  stat_1_label text not null default 'TECH & AI CREATORS',
+  stat_2_value text not null default '25+',
+  stat_2_label text not null default 'BRAND PARTNERS',
+  stat_3_value text not null default '10M+',
+  stat_3_label text not null default 'MONTHLY REACH & ENGAGEMENT',
+  about_title text not null default 'Empowering Tech Creators & Leading SaaS Brands',
+  about_description text not null default 'MP Media bridges ambitious software companies with trusted voices in the tech ecosystem. We handle creator matchmaking, creative scripting, deliverable QA, and attribution reporting.',
+  contact_email text not null default 'partnerships@mpmedia.in',
+  whatsapp_number text not null default '919528360217',
+  whatsapp_display text not null default '+91 95283 60217',
+  show_about boolean not null default true,
+  show_brands boolean not null default true,
+  show_creators boolean not null default true,
+  show_services boolean not null default true,
+  show_apply boolean not null default true,
+  show_contact boolean not null default true,
+  brand_partners jsonb not null default '[]'::jsonb,
+  services jsonb not null default '[]'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.site_settings enable row level security;
+grant select on public.site_settings to anon, authenticated;
+grant insert, update, delete on public.site_settings to authenticated;
+
+create policy "Public can read site settings"
+  on public.site_settings for select
+  to anon, authenticated
+  using (true);
+
+create policy "Admins can insert site settings"
+  on public.site_settings for insert
+  to authenticated
+  with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+create policy "Admins can update site settings"
+  on public.site_settings for update
+  to authenticated
+  using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
