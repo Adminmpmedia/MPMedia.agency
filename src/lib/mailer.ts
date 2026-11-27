@@ -28,7 +28,7 @@ function getReceiverEmail(): string {
     process.env.APPLICATION_RECEIVER_EMAIL ||
     process.env.GMAIL_USER ||
     process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
-    "partnerships@mpmedia.in"
+    "support@mpmedia.in"
   );
 }
 

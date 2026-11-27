@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
         application: saved,
         emailSent: mailResult.sent,
         message: mailResult.sent
-          ? "Creator application submitted and sent to partnerships@mpmedia.in."
+          ? "Creator application submitted and sent to support@mpmedia.in."
           : "Creator application saved successfully! Our talent team will review it shortly."
       },
       { status: 201 }

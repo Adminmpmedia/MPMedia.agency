@@ -178,7 +178,7 @@ create table if not exists public.site_settings (
   stat_3_label text not null default 'MONTHLY REACH & ENGAGEMENT',
   about_title text not null default 'Empowering Tech Creators & Leading SaaS Brands',
   about_description text not null default 'MP Media bridges ambitious software companies with trusted voices in the tech ecosystem. We handle creator matchmaking, creative scripting, deliverable QA, and attribution reporting.',
-  contact_email text not null default 'partnerships@mpmedia.in',
+  contact_email text not null default 'support@mpmedia.in',
   whatsapp_number text not null default '919528360217',
   whatsapp_display text not null default '+91 95283 60217',
   show_about boolean not null default true,

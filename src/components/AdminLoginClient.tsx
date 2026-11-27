@@ -162,11 +162,11 @@ export default function AdminLoginClient({
             <input
               type="email"
               required
-              autoComplete="email"
+              autoComplete="off"
               disabled={!supabaseConfigured || loading}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@mpmedia.in"
+              placeholder="Enter your admin email"
               className="w-full rounded-xl border border-white/10 bg-[#050814] px-4 py-3 text-sm text-white focus:border-violet-400/60 focus:outline-none disabled:opacity-50"
             />
           </div>

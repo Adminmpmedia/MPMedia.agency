@@ -61,7 +61,7 @@ export default function ApplicationSection({
   }, [preselectedNote]);
 
   const contactEmail =
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "partnerships@mpmedia.in";
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@mpmedia.in";
 
   async function handleBrandSubmit(e: React.FormEvent) {
     e.preventDefault();

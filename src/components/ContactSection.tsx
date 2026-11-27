@@ -7,7 +7,7 @@ export default function ContactSection() {
   const [copied, setCopied] = useState<string | null>(null);
 
   const email =
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "partnerships@mpmedia.in";
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@mpmedia.in";
   const whatsappNumber =
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919528360217";
   const whatsappDisplay =

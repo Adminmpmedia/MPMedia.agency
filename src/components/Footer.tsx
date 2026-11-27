@@ -3,7 +3,7 @@ import { BRAND_PARTNERS } from "@/lib/seed-data";
 
 export default function Footer() {
   const email =
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "partnerships@mpmedia.in";
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@mpmedia.in";
   const whatsappNumber =
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919528360217";
   const whatsappDisplay =
