@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MP Media — Tech, AI Tools &amp; SaaS Influencer Marketing Agency</title>
+  <meta
+    name="description"
+    content="MP Media connects innovative AI tools, SaaS, and software brands with 45+ vetted tech creators across Instagram. 10M+ monthly reach."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+            display: ["Space Grotesk", "Plus Jakarta Sans", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    html, body {
+      background-color: #04040a;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .bg-hero-mesh {
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 18%, rgba(109, 40, 217, 0.34), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 25% 32%, rgba(30, 58, 138, 0.38), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 78% 28%, rgba(139, 92, 246, 0.28), transparent 60%),
+        linear-gradient(180deg, #050712 0%, #070b1a 48%, #04040a 100%);
+    }
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(16, 20, 42, 0.72) 0%, rgba(9, 11, 24, 0.88) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(18px);
+    }
+    .glass-card {
+      background: linear-gradient(160deg, rgba(19, 24, 52, 0.65) 0%, rgba(10, 12, 26, 0.85) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.16);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+    }
+    .stat-card-glow {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.32) 0%, rgba(109, 40, 217, 0.38) 50%, rgba(17, 24, 58, 0.7) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      box-shadow: 0 0 40px -10px rgba(124, 58, 237, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 40%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-primary-gradient {
+      background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 55%, #9333ea 100%);
+      box-shadow: 0 10px 30px -6px rgba(124, 58, 237, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .btn-primary-gradient:hover {
+      background: linear-gradient(90deg, #5b52f0 0%, #8b5cf6 55%, #a855f7 100%);
+      box-shadow: 0 14px 36px -4px rgba(139, 92, 246, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+    .creator-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(19, 24, 52, 0.72) 0%, rgba(10, 12, 26, 0.92) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 16px 36px -18px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(16px);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .creator-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(167, 139, 250, 0.12) 45%, rgba(232, 121, 249, 0.14) 52%, transparent 75%);
+      transform: translateX(-130%);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .creator-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(167, 139, 250, 0.55);
+      box-shadow: 0 24px 50px -14px rgba(124, 58, 237, 0.5), 0 0 28px -6px rgba(99, 102, 241, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+    }
+    .creator-card:hover::before {
+      transform: translateX(130%);
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .avatar-ring-spin {
+      animation: spinSlow 7s linear infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float-slow { animation: floatSlow 7s ease-in-out infinite; }
+    .animate-float-delayed { animation: floatSlow 8.5s ease-in-out 1.5s infinite; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#04040a] font-sans text-slate-100 antialiased">
+
+  <!-- Announcement Bar + Navbar -->
+  <header class="sticky top-0 z-50 w-full">
+    <div class="border-b border-violet-500/20 bg-[#050712]/95 px-4 py-2 text-[11px] sm:text-xs backdrop-blur-md">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-slate-300">
+          <span class="text-violet-400">✦</span>
+          <span>
+            <strong class="text-white">Exclusive Representation:</strong> 45+ Vetted Tech, AI Tools &amp; SaaS Creators • <span class="text-violet-300">mpmedia.in</span>
+          </span>
+        </div>
+        <div class="hidden items-center gap-4 sm:flex">
+          <a href="#creators" class="text-slate-300 underline decoration-violet-500/40 underline-offset-4 hover:text-white">Filter Talent Roster</a>
+          <span class="text-slate-600">|</span>
+          <a href="#apply" class="font-medium text-violet-300 hover:text-violet-200">Partner: <span class="text-cyan-300">AI &amp; SaaS Brands</span></a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="border-b border-white/10 bg-[#060919]/85 backdrop-blur-xl">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a href="#" class="group flex items-center gap-2.5">
+          <div class="relative h-10 w-10 overflow-hidden rounded-xl bg-white p-0.5 shadow-lg shadow-violet-600/25 ring-1 ring-violet-400/35 transition-transform duration-300 group-hover:scale-105">
+            <img src="./public/mp-media-logo.jpg" alt="MP Media Logo" class="h-full w-full object-contain" />
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-display text-lg font-bold tracking-tight text-white">MP <span class="gradient-text">Media</span></span>
+            <span class="text-[10px] font-medium tracking-widest text-slate-400 uppercase">Tech &amp; AI Agency</span>
+          </div>
+        </a>
+
+        <div class="hidden items-center gap-7 lg:flex">
+          <a href="#creators" class="text-xs font-semibold tracking-wider text-slate-300 transition hover:text-white">OUR TALENTS</a>
+          <a href="#brands" class="text-xs font-semibold tracking-wider text-slate-300 transition hover:text-white">BRANDS LIST</a>
+          <a href="#services" class="text-xs font-semibold tracking-wider text-slate-300 transition hover:text-white">SERVICES</a>
+          <a href="#apply" class="text-xs font-semibold tracking-wider text-slate-300 transition hover:text-white">GET REPRESENTED</a>
+          <a href="#contact" class="text-xs font-semibold tracking-wider text-slate-300 transition hover:text-white">CONTACT</a>
+        </div>
+
+        <div class="hidden items-center gap-3 lg:flex">
+          <a href="#apply" class="btn-primary-gradient inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold tracking-wider text-white transition-all duration-300 hover:-translate-y-0.5">
+            GET IN TOUCH ↗
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 lg:hidden">
+          ☰
+        </button>
+      </div>
+
+      <div id="mobile-drawer" class="hidden border-t border-white/10 bg-[#070b1a]/98 px-4 py-5 lg:hidden">
+        <div class="flex flex-col gap-3">
+          <a href="#creators" class="mobile-nav-link rounded-xl px-3 py-2 text-xs font-semibold tracking-wider text-slate-200 hover:bg-white/5">OUR TALENTS</a>
+          <a href="#brands" class="mobile-nav-link rounded-xl px-3 py-2 text-xs font-semibold tracking-wider text-slate-200 hover:bg-white/5">BRANDS LIST</a>
+          <a href="#services" class="mobile-nav-link rounded-xl px-3 py-2 text-xs font-semibold tracking-wider text-slate-200 hover:bg-white/5">SERVICES</a>
+          <a href="#apply" class="mobile-nav-link rounded-xl px-3 py-2 text-xs font-semibold tracking-wider text-slate-200 hover:bg-white/5">GET REPRESENTED</a>
+          <a href="#contact" class="mobile-nav-link rounded-xl px-3 py-2 text-xs font-semibold tracking-wider text-slate-200 hover:bg-white/5">CONTACT</a>
+          <a href="#apply" class="mobile-nav-link btn-primary-gradient mt-2 inline-flex items-center justify-center rounded-full px-5 py-3 text-xs font-bold tracking-wider text-white">GET IN TOUCH ↗</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="bg-hero-mesh relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-violet-600/20 blur-[130px]"></div>
+      <div class="relative mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
+        <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-violet-200 backdrop-blur-md">
+          ✦ TECH, AI TOOLS, SAAS &amp; SOFTWARE INFLUENCER AGENCY
+        </div>
+        <h1 class="mx-auto max-w-4xl font-display text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-[66px] lg:leading-[1.06]">
+          Where Great <span class="gradient-text">Creators</span> Shape Tech
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base sm:leading-7">
+          At <strong class="text-white">MP Media</strong>, we connect high-growth AI tools, SaaS, and software brands with 45+ standout tech influencers to run authentic creator campaigns built for measurable adoption.
+        </p>
+        <div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:gap-4">
+          <a href="#apply" class="btn-primary-gradient inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-xs font-bold tracking-wider text-white transition-all duration-300 hover:-translate-y-0.5 sm:w-auto">
+            JOIN AS CREATOR / BRAND →
+          </a>
+          <a href="#creators" class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-xs font-bold tracking-wider text-slate-100 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-400/45 hover:bg-white/10 sm:w-auto">
+            EXPLORE TALENTS LIST
+          </a>
+        </div>
+
+        <div class="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
+          <div class="stat-card-glow rounded-2xl px-6 py-6 text-center transition hover:-translate-y-1">
+            <div class="font-display text-3xl font-extrabold text-white sm:text-4xl"><span class="counter" data-target="45" data-suffix="+">45+</span></div>
+            <div class="mt-1.5 text-[11px] font-bold tracking-widest text-violet-200 uppercase">TECH &amp; AI CREATORS</div>
+            <div class="mt-1 text-[11px] text-slate-300/80">Vetted Instagram tech voices</div>
+          </div>
+          <div class="stat-card-glow rounded-2xl px-6 py-6 text-center transition hover:-translate-y-1">
+            <div class="font-display text-3xl font-extrabold text-white sm:text-4xl"><span class="counter" data-target="25" data-suffix="+">25+</span></div>
+            <div class="mt-1.5 text-[11px] font-bold tracking-widest text-violet-200 uppercase">BRAND PARTNERS</div>
+            <div class="mt-1 text-[11px] text-slate-300/80">Leading AI, SaaS &amp; cloud teams</div>
+          </div>
+          <div class="stat-card-glow rounded-2xl px-6 py-6 text-center transition hover:-translate-y-1">
+            <div class="font-display text-3xl font-extrabold text-white sm:text-4xl"><span class="counter" data-target="10" data-suffix="M+">10M+</span></div>
+            <div class="mt-1.5 text-[11px] font-bold tracking-widest text-violet-200 uppercase">MONTHLY REACH &amp; ENGAGEMENT</div>
+            <div class="mt-1 text-[11px] text-slate-300/80">Across AI &amp; Tech Reels</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-10 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel relative overflow-hidden rounded-3xl p-7 sm:p-11 lg:p-14">
+          <div class="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-6">
+              <div class="inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/10 px-3.5 py-1 text-[11px] font-bold tracking-widest text-violet-300 uppercase">
+                CREATOR NETWORK &amp; PLATFORM
+              </div>
+              <h2 class="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+                Empowering Tech Creators &amp; Leading SaaS Brands
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                MP Media bridges ambitious software companies with trusted voices in the tech ecosystem. We handle creator matchmaking, creative scripting, deliverable QA, and attribution reporting.
+              </p>
+              <ul class="mt-7 space-y-3.5 text-sm text-slate-200">
+                <li class="flex items-start gap-3"><span class="text-emerald-400">✓</span><span>High-retention Instagram Reels crafted for AI tools &amp; app launches</span></li>
+                <li class="flex items-start gap-3"><span class="text-emerald-400">✓</span><span>ROI-first campaign strategy, creator briefing &amp; conversion tracking</span></li>
+                <li class="flex items-start gap-3"><span class="text-emerald-400">✓</span><span>45+ verified creators across AI, developer tooling, cloud &amp; no-code</span></li>
+              </ul>
+              <div class="mt-8 flex flex-wrap gap-3">
+                <a href="#services" class="rounded-full border border-violet-400/30 bg-violet-500/15 px-5 py-2.5 text-xs font-bold tracking-wider text-violet-200 transition hover:bg-violet-500/25">EXPLORE SERVICES</a>
+                <a href="#apply" class="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-bold tracking-wider text-white transition hover:bg-white/10">BOOK A CAMPAIGN</a>
+              </div>
+            </div>
+            <div class="relative flex min-h-[320px] items-center justify-center lg:col-span-6">
+              <div class="animate-float-delayed absolute -left-2 top-4 h-52 w-48 -rotate-12 rounded-3xl border border-pink-400/30 bg-gradient-to-br from-rose-500/80 via-fuchsia-600/75 to-purple-800/80 p-5 shadow-2xl sm:left-6">
+                <div class="text-[11px] font-bold text-white/90">AI TOOLS</div>
+                <div class="mt-6 text-2xl font-extrabold text-white">4.2x ROAS</div>
+                <div class="mt-1 text-xs text-pink-100/85">Avg. SaaS trial lift</div>
+              </div>
+              <div class="animate-float-delayed absolute -right-2 bottom-4 h-52 w-48 rotate-12 rounded-3xl border border-indigo-300/30 bg-gradient-to-br from-indigo-500/85 via-blue-600/80 to-slate-900/90 p-5 shadow-2xl sm:right-6">
+                <div class="text-[11px] font-bold text-white/90">REACH</div>
+                <div class="mt-6 text-2xl font-extrabold text-white">10M+</div>
+                <div class="mt-1 text-xs text-indigo-100/85">Monthly tech impressions</div>
+              </div>
+              <div class="animate-float-slow relative z-10 w-64 rounded-3xl border border-violet-300/40 bg-gradient-to-br from-violet-600 via-purple-700 to-indigo-900 p-6 shadow-2xl sm:w-72">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white uppercase">Campaign Live</span>
+                  <span class="text-xs font-bold text-emerald-300">+184% CTR</span>
+                </div>
+                <div class="mt-5 font-display text-xl font-bold text-white">MP Media Engine</div>
+                <p class="mt-1 text-xs text-violet-100/85">High-converting creator launches for AI &amp; SaaS products.</p>
+                <div class="mt-5 rounded-2xl bg-black/30 p-3.5 text-xs">
+                  <div class="flex justify-between"><span class="text-slate-300">Creator Match</span><strong class="text-white">98.4% Fit</strong></div>
+                  <div class="mt-2 h-1.5 w-full rounded-full bg-white/10"><div class="h-full w-11/12 rounded-full bg-gradient-to-r from-cyan-400 to-violet-300"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Partners Section -->
+    <section id="brands" class="relative py-12 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel rounded-3xl px-6 py-10 sm:px-10 sm:py-14">
+          <div class="mx-auto max-w-2xl text-center">
+            <div class="inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-500/10 px-3.5 py-1 text-[11px] font-bold tracking-widest text-violet-300 uppercase">
+              OUR VALUABLE PARTNERS
+            </div>
+            <h2 class="mt-4 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              Leading Brands That Trust MP Media
+            </h2>
+            <p class="mt-3 text-sm text-slate-300 sm:text-base">
+              We craft strategic creator partnerships for high-growth SaaS, AI tools, cloud infrastructure, and software teams.
+            </p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-2xl border border-indigo-400/25 bg-gradient-to-br from-indigo-500/20 via-violet-500/10 to-slate-900/80 p-5 transition hover:-translate-y-1.5">
+              <div>
+                <div class="flex items-center justify-between"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-xs font-extrabold text-white">H</span><span class="rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-slate-200">Cloud</span></div>
+                <h3 class="mt-4 font-display text-lg font-bold text-white">Hostinger</h3>
+                <p class="mt-1.5 text-xs text-slate-300">Globally trusted developer hosting &amp; AI website builder.</p>
+              </div>
+              <div class="mt-4 border-t border-white/10 pt-3 text-[11px] font-semibold text-violet-200">✦ 3.8x Signup ROAS</div>
+            </div>
+            <div class="relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-2xl border border-violet-400/25 bg-gradient-to-br from-violet-500/20 via-purple-500/10 to-slate-900/80 p-5 transition hover:-translate-y-1.5">
+              <div>
+                <div class="flex items-center justify-between"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-xs font-extrabold text-white">N</span><span class="rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-slate-200">SaaS</span></div>
+                <h3 class="mt-4 font-display text-lg font-bold text-white">Notion AI</h3>
+                <p class="mt-1.5 text-xs text-slate-300">Connected AI workspace trusted by modern product teams.</p>
+              </div>
+              <div class="mt-4 border-t border-white/10 pt-3 text-[11px] font-semibold text-violet-200">✦ 2.4M+ Launch Views</div>
+            </div>
+            <div class="relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-2xl border border-fuchsia-400/25 bg-gradient-to-br from-fuchsia-500/20 via-purple-600/10 to-slate-900/80 p-5 transition hover:-translate-y-1.5">
+              <div>
+                <div class="flex items-center justify-between"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-xs font-extrabold text-white">IV</span><span class="rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-slate-200">Video AI</span></div>
+                <h3 class="mt-4 font-display text-lg font-bold text-white">InVideo AI</h3>
+                <p class="mt-1.5 text-xs text-slate-300">Text-to-video AI studio empowering creators globally.</p>
+              </div>
+              <div class="mt-4 border-t border-white/10 pt-3 text-[11px] font-semibold text-violet-200">✦ 42K+ Free Trials</div>
+            </div>
+            <div class="relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-2xl border border-blue-400/25 bg-gradient-to-br from-blue-500/20 via-cyan-500/10 to-slate-900/80 p-5 transition hover:-translate-y-1.5">
+              <div>
+                <div class="flex items-center justify-between"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-xs font-extrabold text-white">R</span><span class="rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-slate-200">DevTools</span></div>
+                <h3 class="mt-4 font-display text-lg font-bold text-white">Raycast</h3>
+                <p class="mt-1.5 text-xs text-slate-300">Blazingly fast AI launcher and workflow engine for builders.</p>
+              </div>
+              <div class="mt-4 border-t border-white/10 pt-3 text-[11px] font-semibold text-violet-200">✦ 5.1% Link CTR</div>
+            </div>
+            <div class="relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-slate-900/80 p-5 transition hover:-translate-y-1.5">
+              <div>
+                <div class="flex items-center justify-between"><span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-xs font-extrabold text-white">W</span><span class="rounded-full bg-black/30 px-2 py-0.5 text-[10px] text-slate-200">AI SaaS</span></div>
+                <h3 class="mt-4 font-display text-lg font-bold text-white">Writesonic</h3>
+                <p class="mt-1.5 text-xs text-slate-300">Enterprise AI content &amp; SEO automation platform.</p>
+              </div>
+              <div class="mt-4 border-t border-white/10 pt-3 text-[11px] font-semibold text-violet-200">✦ 18+ Creator Colabs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exclusive Creators Section -->
+    <section id="creators" class="relative py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <div class="inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-500/10 px-3.5 py-1 text-[11px] font-bold tracking-widest text-violet-300 uppercase">
+            ✦ EXCLUSIVE CREATORS
+          </div>
+          <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Our Exclusive Talents
+          </h2>
+          <p class="mt-3 text-sm text-slate-300 sm:text-base">
+            Explore our curated 9-creator featured roster across AI Tools, Tech Reviews, EdTech &amp; SaaS on Instagram.
+          </p>
+        </div>
+
+        <div class="glass-panel mt-10 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="relative flex-1">
+              <input id="creator-search" type="text" placeholder="Search creators by name or @handle..." class="w-full rounded-xl border border-white/10 bg-[#050814] py-2.5 pr-4 pl-4 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
+              <div class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#050814] px-3 py-2 text-xs text-slate-300">
+                <span class="text-slate-400">Sort:</span>
+                <select id="creator-sort" class="bg-transparent text-xs font-medium text-white focus:outline-none">
+                  <option value="featured" class="bg-[#070b1a]">Featured Order</option>
+                  <option value="instagram" class="bg-[#070b1a]">Instagram Followers</option>
+                </select>
+              </div>
+              <span class="text-xs text-slate-400">Showing <strong id="creator-count" class="text-white">9</strong> creators</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="creators-grid" class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+
+        <p class="mt-6 text-center text-xs text-slate-400">
+          • 45+ vetted tech &amp; AI creators are active in our extended private network.
+          <a href="#apply" class="text-violet-300 underline underline-offset-4 hover:text-white">Request a custom media shortlist</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="relative py-12 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <div class="inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-500/10 px-3.5 py-1 text-[11px] font-bold tracking-widest text-violet-300 uppercase">
+            SERVICES &amp; COLLABORATION
+          </div>
+          <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Built for High-Converting Tech Campaigns
+          </h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div class="glass-card rounded-2xl p-6 transition hover:-translate-y-1 hover:border-violet-400/45">
+            <h3 class="font-display text-xl font-bold text-white">Instagram Tech &amp; AI Reels</h3>
+            <p class="mt-2.5 text-sm text-slate-300">Scroll-stopping 45-second demos and Story link sequences tailored for rapid AI tool adoption.</p>
+            <button type="button" onclick="prefillService('Instagram Tech & AI Reels')" class="mt-5 text-xs font-bold tracking-wider text-violet-300 hover:text-white">LAUNCH CAMPAIGN →</button>
+          </div>
+          <div class="glass-card rounded-2xl p-6 transition hover:-translate-y-1 hover:border-violet-400/45">
+            <h3 class="font-display text-xl font-bold text-white">Product Launch Blitz</h3>
+            <p class="mt-2.5 text-sm text-slate-300">Synchronized multi-creator drops timed around v2.0 feature releases or Product Hunt launches.</p>
+            <button type="button" onclick="prefillService('Product Launch Blitz')" class="mt-5 text-xs font-bold tracking-wider text-violet-300 hover:text-white">LAUNCH CAMPAIGN →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Application Forms Section -->
+    <section id="apply" class="relative py-16 sm:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="glass-panel relative overflow-hidden rounded-3xl p-6 sm:p-11">
+          <div class="pointer-events-none absolute -top-24 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-violet-600/25 blur-[95px]"></div>
+          <div class="relative text-center">
+            <div class="inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-500/10 px-3.5 py-1 text-[11px] font-bold tracking-widest text-violet-300 uppercase">
+              QUICK COLLABORATION / WORK WITH US
+            </div>
+            <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Apply For Active Collaboration
+            </h2>
+            <p class="mx-auto mt-3 max-w-xl text-sm text-slate-300">
+              Whether you're an AI or SaaS brand seeking targeted creator reach or a tech creator seeking exclusive sponsorships, apply below or email
+              <a href="mailto:partnerships@mpmedia.in" class="font-semibold text-violet-300 underline underline-offset-4 hover:text-white">partnerships@mpmedia.in</a>.
+            </p>
+
+            <div class="mt-7 inline-flex rounded-full border border-white/15 bg-[#050814] p-1.5">
+              <button id="tab-brand" type="button" class="btn-primary-gradient rounded-full px-5 py-2.5 text-xs font-bold tracking-wider text-white">I AM A BRAND</button>
+              <button id="tab-creator" type="button" class="rounded-full px-5 py-2.5 text-xs font-bold tracking-wider text-slate-300 hover:text-white">I AM A CREATOR</button>
+            </div>
+          </div>
+
+          <div id="form-feedback" class="mt-6 hidden rounded-xl p-4 text-sm"></div>
+
+          <!-- Brand Form -->
+          <form id="brand-form" class="relative mt-8 space-y-5">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">Your Full Name *</label>
+                <input name="full_name" type="text" required placeholder="e.g. Priyansh Sharma" class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">Brand / Company Name *</label>
+                <input name="company_name" type="text" required placeholder="e.g. FlowPilot AI / SaaS Corp" class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">Work Email Address *</label>
+                <input name="work_email" type="email" required placeholder="you@company.com" class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">WhatsApp Number *</label>
+                <input name="whatsapp" type="tel" required placeholder="e.g. +91 95283 60217" class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">Product / Website URL</label>
+                <input name="website_url" type="url" placeholder="https://yourproduct.ai" class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">Estimated Campaign Budget * (Custom)</label>
+                <input name="budget_range" type="text" required list="brand-budget-options" placeholder="Enter your custom budget (e.g. $5,000 or ₹1,00,000)" class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+                <datalist id="brand-budget-options">
+                  <option value="$1,000 - $3,000"></option>
+                  <option value="$3,000 - $10,000"></option>
+                  <option value="$10,000 - $25,000"></option>
+                  <option value="$25,000+"></option>
+                  <option value="₹50,000 - ₹1,50,000"></option>
+                </datalist>
+              </div>
+            </div>
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold text-slate-300">Outline Your Key Marketing Objectives *</label>
+              <textarea id="brand-objectives" name="objectives" rows="4" required placeholder="Share target creators, desired niche verticals (AI, Dev, SaaS), launch timeline, or KPI goals..." class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"></textarea>
+            </div>
+            <button type="submit" class="btn-primary-gradient flex w-full items-center justify-center rounded-full py-3.5 text-xs font-bold tracking-widest text-white uppercase">
+              SUBMIT COLLABORATION APPLICATION
+            </button>
+          </form>
+
+          <!-- Creator Form -->
+          <form id="creator-form" class="relative mt-8 hidden space-y-5">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">Your Full Name *</label>
+                <input name="full_name" type="text" required placeholder="e.g. Suhail Khan" class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">Creator / Page Name *</label>
+                <input name="channel_name" type="text" required placeholder="e.g. BytePilot AI" class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">Email Address *</label>
+                <input name="email" type="email" required placeholder="creator@gmail.com" class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">WhatsApp Number *</label>
+                <input name="whatsapp" type="tel" required placeholder="+91 95283 60217" class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">Primary Niche * (Custom)</label>
+                <input name="niche" type="text" required list="creator-niche-options" placeholder="e.g. AI Tools, Tech Reviews..." class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+                <datalist id="creator-niche-options">
+                  <option value="AI Tools"></option>
+                  <option value="Tech Reviews"></option>
+                  <option value="Career & Tech"></option>
+                  <option value="EdTech & Productivity"></option>
+                  <option value="SaaS & Automation"></option>
+                </datalist>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">Instagram Profile URL</label>
+                <input name="instagram_url" type="url" placeholder="https://instagram.com/yourhandle" class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-300">Instagram Followers</label>
+                <input name="instagram_followers" type="text" placeholder="e.g. 150K" class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold text-slate-300">Page Bio, Average Reel Views &amp; Commercial Rates *</label>
+              <textarea name="bio_and_rates" rows="4" required placeholder="Tell us about your audience demographics, top AI/tech topics, average reel views, and reel/story pricing..." class="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"></textarea>
+            </div>
+            <button type="submit" class="btn-primary-gradient flex w-full items-center justify-center rounded-full py-3.5 text-xs font-bold tracking-widest text-white uppercase">
+              SUBMIT CREATOR REGISTRATION
+            </button>
+          </form>
+
+          <p class="mt-4 text-center text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+            100% VERIFICATION CHECKS • SAVED DIRECTLY TO SUPABASE
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-12 sm:py-16">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <div class="inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-500/10 px-3.5 py-1 text-[11px] font-bold tracking-widest text-violet-300 uppercase">DIRECT CONTACT DESK</div>
+          <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Connect With MP Media</h2>
+          <p class="mt-3 text-sm text-slate-300 sm:text-base">Prefer a direct conversation? Reach our talent &amp; brand partnerships desk on Gmail or WhatsApp.</p>
+        </div>
+
+        <div class="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-5 md:grid-cols-2">
+          <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-1 hover:border-violet-400/45">
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">Business Gmail</h3>
+              <p class="mt-1 text-xs text-slate-400">For brand proposals, media kits &amp; campaign briefs.</p>
+              <p class="mt-4 text-sm font-semibold text-violet-200">partnerships@mpmedia.in</p>
+            </div>
+            <a href="mailto:partnerships@mpmedia.in?subject=MP%20Media%20Campaign%20Enquiry" class="btn-primary-gradient mt-6 inline-flex items-center justify-center rounded-xl py-2.5 text-xs font-bold text-white">Email Us ↗</a>
+          </div>
+          <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-1 hover:border-emerald-400/45">
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">WhatsApp Desk</h3>
+              <p class="mt-1 text-xs text-slate-400">Fast creator onboarding &amp; urgent brand launches.</p>
+              <p class="mt-4 text-sm font-semibold text-emerald-200">+91 95283 60217</p>
+            </div>
+            <a href="https://wa.me/919528360217?text=Hi%20MP%20Media%2C%20I%20would%20like%20to%20discuss%20an%20influencer%20collaboration." target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center rounded-xl border border-emerald-400/35 bg-emerald-500/15 py-2.5 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/25">Chat on WhatsApp ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#03040a] pt-14 pb-10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <a href="#" class="inline-flex items-center gap-2.5">
+            <div class="h-9 w-9 overflow-hidden rounded-lg bg-white p-0.5 ring-1 ring-violet-400/30">
+              <img src="./public/mp-media-logo.jpg" alt="MP Media Logo" class="h-full w-full object-contain" />
+            </div>
+            <span class="font-display text-lg font-bold text-white">MP <span class="gradient-text">Media</span></span>
+          </a>
+          <p class="mt-4 text-xs leading-relaxed text-slate-400">Tech, AI Tools, SaaS &amp; Software Influencer Marketing Agency connecting 45+ vetted creators with forward-thinking product teams.</p>
+          <p class="mt-4 text-[11px] text-slate-500">© 2026 MP MEDIA • MPMEDIA.IN. ALL RIGHTS RESERVED.</p>
+        </div>
+        <div>
+          <h4 class="text-[11px] font-bold tracking-widest text-white uppercase">COMPANY PILLARS</h4>
+          <ul class="mt-4 space-y-2.5 text-xs text-slate-400">
+            <li><a href="#about" class="hover:text-violet-300">About MP Media</a></li>
+            <li><a href="#creators" class="hover:text-violet-300">Represented Tech Creators</a></li>
+            <li><a href="#services" class="hover:text-violet-300">Campaign Services</a></li>
+            <li><a href="#apply" class="hover:text-violet-300">Apply for Collaboration</a></li>
+            <li><a href="#contact" class="hover:text-violet-300">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[11px] font-bold tracking-widest text-white uppercase">LEADING TECH PARTNERS</h4>
+          <ul class="mt-4 space-y-2.5 text-xs text-slate-400">
+            <li><a href="#brands" class="hover:text-violet-300">Hostinger — Cloud &amp; Web Hosting</a></li>
+            <li><a href="#brands" class="hover:text-violet-300">Notion AI — SaaS Workspace</a></li>
+            <li><a href="#brands" class="hover:text-violet-300">InVideo AI — Generative Video AI</a></li>
+            <li><a href="#brands" class="hover:text-violet-300">Raycast — Developer Productivity</a></li>
+            <li><a href="#brands" class="hover:text-violet-300">Writesonic — AI Marketing SaaS</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[11px] font-bold tracking-widest text-white uppercase">CONTACT DESK</h4>
+          <div class="mt-4 space-y-2 text-xs">
+            <div><a href="mailto:partnerships@mpmedia.in" class="font-semibold text-violet-300 hover:text-white">partnerships@mpmedia.in</a></div>
+            <div><a href="https://wa.me/919528360217" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-emerald-300">WhatsApp: +91 95283 60217</a></div>
+            <div class="pt-1 text-[11px] font-semibold tracking-wider text-slate-500">MPMEDIA.IN • TECH, AI &amp; SAAS NETWORK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = "https://rkwzgzpdclglnhbwsykn.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_W4aAaRCZEetzjDprZtKJQw_TTJDIWbX";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const FALLBACK_CREATORS = [
+      { id: "cr-001", name: "Suhail Khan", handle: "@bytepilot.ai", niche: "AI Tools", bio: "Daily AI tools, automation workflows, and SaaS product breakdowns built for builders and modern creators.", avatar_url: "./public/avatars/dp-1.jpg", instagram_url: "https://www.instagram.com/bytepilot.ai/", instagram_followers: "47K", instagram_followers_count: 47000, engagement_rate: "7.2%", featured: true },
+      { id: "cr-002", name: "Shubham Anand", handle: "@editz.sabyy", niche: "Tech & Editing", bio: "High-retention AI video editing reels, creative software tutorials, and viral visual effects workflows.", avatar_url: "./public/avatars/dp-2.jpg", instagram_url: "https://www.instagram.com/editz.sabyy?bqrl=ZDVjYWttbXFyd2o%3D&utm_source=qr", instagram_followers: "173K", instagram_followers_count: 173000, engagement_rate: "7.9%", featured: true },
+      { id: "cr-003", name: "Mohammad Afnan Zargar", handle: "@techzminister", niche: "Tech Reviews", bio: "Hands-on AI app reviews, consumer tech tips, and fast-paced software showcases with high link clicks.", avatar_url: "./public/avatars/dp-3.jpg", instagram_url: "https://www.instagram.com/techzminister?knvt=c2pwa3N4MzZkY2c0", instagram_followers: "9.7K", instagram_followers_count: 9700, engagement_rate: "6.8%", featured: true },
+      { id: "cr-004", name: "Hina Arora", handle: "@careerwithhina", niche: "Career & Tech", bio: "Helping students and young professionals master AI productivity tools, tech careers, and SaaS upskilling.", avatar_url: "./public/avatars/dp-4.jpg", instagram_url: "https://www.instagram.com/careerwithhina?lqvp=MXh5bXlvdGJvY3JmaQ%3D%3D&utm_source=qr", instagram_followers: "241K", instagram_followers_count: 241000, engagement_rate: "7.4%", featured: true },
+      { id: "cr-005", name: "Jasmeet Kaur", handle: "@studywithjasmeet", niche: "EdTech & Productivity", bio: "Sharing smart study workflows, AI research assistants, and productivity software for learners.", avatar_url: "./public/avatars/dp-5.jpg", instagram_url: "https://www.instagram.com/studywithjasmeet/", instagram_followers: "515K", instagram_followers_count: 515000, engagement_rate: "8.1%", featured: true },
+      { id: "cr-006", name: "Aditya Gadhwal", handle: "@aadiiverse.ai", niche: "AI Tools", bio: "Exploring next-gen AI tools, prompt engineering, and no-code software demos for high-intent audiences.", avatar_url: "./public/avatars/dp-6.jpg", instagram_url: "https://www.instagram.com/aadiiverse.ai?lqvp=YWg5NjNzcnR3MWs3", instagram_followers: "28.8K", instagram_followers_count: 28800, engagement_rate: "7.6%", featured: true },
+      { id: "cr-007", name: "Vikram Kumar", handle: "@vikram.aiguy", niche: "AI Tools", bio: "Practical AI workflows, SaaS tool comparisons, and creator automation breakdowns that convert.", avatar_url: "./public/avatars/dp-7.jpg", instagram_url: "https://www.instagram.com/vikram.aiguy", instagram_followers: "88.5K", instagram_followers_count: 88500, engagement_rate: "6.9%", featured: true },
+      { id: "cr-008", name: "Sakshi Mutha", handle: "@yourstechmate", niche: "Tech Reviews", bio: "Simplifying everyday tech, AI apps, and useful software discoveries with crisp Instagram Reels.", avatar_url: "./public/avatars/dp-8.jpg", instagram_url: "https://www.instagram.com/yourstechmate?stkn=MTgzOXNmOGlib3B3OA%3D%3D&utm_source=qr", instagram_followers: "6K", instagram_followers_count: 6000, engagement_rate: "6.5%", featured: true },
+      { id: "cr-009", name: "Mayank", handle: "@mayankraj_tandan", niche: "SaaS & Automation", bio: "AI tools, digital growth systems, and software workflows tailored for founders and creators.", avatar_url: "./public/avatars/dp-9.jpg", instagram_url: "https://www.instagram.com/mayankraj_tandan/?hl=en", instagram_followers: "107K", instagram_followers_count: 107000, engagement_rate: "7.0%", featured: true }
+    ];
+
+    let allCreators = [...FALLBACK_CREATORS];
+
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function normalizeAssetPath(url) {
+      if (!url) return "./public/avatars/dp-1.jpg";
+      if (url.startsWith("/avatars/")) return "./public" + url;
+      return url;
+    }
+
+    function renderCreators() {
+      const q = document.getElementById("creator-search").value.trim().toLowerCase();
+      const sortBy = document.getElementById("creator-sort").value;
+      const filtered = allCreators
+        .filter((c) => !q || c.name.toLowerCase().includes(q) || c.handle.toLowerCase().includes(q) || c.niche.toLowerCase().includes(q) || c.bio.toLowerCase().includes(q))
+        .sort((a, b) => (sortBy === "instagram" ? b.instagram_followers_count - a.instagram_followers_count : b.instagram_followers_count - a.instagram_followers_count));
+
+      document.getElementById("creator-count").textContent = String(filtered.length);
+      const grid = document.getElementById("creators-grid");
+      grid.innerHTML = filtered.map((c, idx) => `
+        <article style="transition-delay:${Math.min(idx * 55, 450)}ms" class="creator-card group flex flex-col justify-between rounded-2xl p-5">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="relative h-[60px] w-[60px] shrink-0 p-[2px]">
+                  <div class="avatar-ring-spin absolute inset-0 rounded-2xl bg-gradient-to-tr from-indigo-500 via-fuchsia-500 to-violet-400 opacity-60 blur-[1px] group-hover:opacity-100"></div>
+                  <div class="relative h-14 w-14 overflow-hidden rounded-2xl bg-[#070b1a]">
+                    <img src="${esc(normalizeAssetPath(c.avatar_url))}" alt="${esc(c.name)}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                  </div>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="truncate font-display text-base font-bold text-white group-hover:text-violet-200">${esc(c.name)} <span class="text-violet-400">✓</span></h3>
+                  <p class="truncate text-xs text-slate-400">${esc(c.handle)}</p>
+                  <span class="mt-1.5 inline-block rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-violet-200">${esc(c.niche)}</span>
+                </div>
+              </div>
+              <span class="shrink-0 rounded-lg border border-emerald-400/20 bg-emerald-500/10 px-2 py-1 text-[10px] font-bold text-emerald-300">${esc(c.engagement_rate)} ER</span>
+            </div>
+            <p class="mt-3.5 line-clamp-2 text-xs leading-relaxed text-slate-300">${esc(c.bio)}</p>
+          </div>
+          <div class="mt-4 border-t border-white/10 pt-3.5">
+            <a href="${esc(c.instagram_url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl border border-white/10 bg-[#050814]/85 px-3.5 py-2.5 transition hover:border-fuchsia-400/50 hover:bg-fuchsia-500/15">
+              <div>
+                <div class="text-xs font-bold text-white">${esc(c.instagram_followers)} Followers</div>
+                <div class="text-[10px] text-slate-400">Instagram Profile (${esc(c.handle)})</div>
+              </div>
+              <span class="text-xs text-slate-400">↗</span>
+            </a>
+            <button type="button" data-creator-name="${esc(c.name)}" onclick="bookCreator(this.dataset.creatorName)" class="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-violet-400/25 bg-violet-500/10 py-2.5 text-xs font-semibold text-violet-200 transition-all duration-300 group-hover:border-violet-400/60 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-purple-600 group-hover:text-white">
+              Book ${esc(c.name.split(" ")[0])} for Campaign ↗
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function loadCreatorsFromSupabase() {
+      try {
+        const { data, error } = await supabaseClient
+          .from("creators")
+          .select("*")
+          .eq("status", "approved")
+          .order("featured", { ascending: false })
+          .order("instagram_followers_count", { ascending: false });
+        if (!error && data && data.length > 0) {
+          allCreators = data;
+          renderCreators();
+        }
+      } catch {}
+    }
+
+    window.bookCreator = function(name) {
+      switchMode("brand");
+      document.getElementById("brand-objectives").value = `Interested in collaborating with ${name} for an upcoming product campaign.`;
+      document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.prefillService = function(serviceName) {
+      switchMode("brand");
+      document.getElementById("brand-objectives").value = `Interested in ${serviceName} for our upcoming product campaign.`;
+      document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+    };
+
+    function switchMode(mode) {
+      const brandTab = document.getElementById("tab-brand");
+      const creatorTab = document.getElementById("tab-creator");
+      const brandForm = document.getElementById("brand-form");
+      const creatorForm = document.getElementById("creator-form");
+      document.getElementById("form-feedback").classList.add("hidden");
+      if (mode === "brand") {
+        brandTab.className = "btn-primary-gradient rounded-full px-5 py-2.5 text-xs font-bold tracking-wider text-white";
+        creatorTab.className = "rounded-full px-5 py-2.5 text-xs font-bold tracking-wider text-slate-300 hover:text-white";
+        brandForm.classList.remove("hidden");
+        creatorForm.classList.add("hidden");
+      } else {
+        creatorTab.className = "btn-primary-gradient rounded-full px-5 py-2.5 text-xs font-bold tracking-wider text-white";
+        brandTab.className = "rounded-full px-5 py-2.5 text-xs font-bold tracking-wider text-slate-300 hover:text-white";
+        creatorForm.classList.remove("hidden");
+        brandForm.classList.add("hidden");
+      }
+    }
+
+    function showFeedback(ok, msg) {
+      const el = document.getElementById("form-feedback");
+      el.className = ok
+        ? "mt-6 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-200"
+        : "mt-6 rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200";
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    document.getElementById("tab-brand").addEventListener("click", () => switchMode("brand"));
+    document.getElementById("tab-creator").addEventListener("click", () => switchMode("creator"));
+    document.getElementById("creator-search").addEventListener("input", renderCreators);
+    document.getElementById("creator-sort").addEventListener("change", renderCreators);
+
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-drawer").classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach((a) =>
+      a.addEventListener("click", () => document.getElementById("mobile-drawer").classList.add("hidden"))
+    );
+
+    document.getElementById("brand-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const payload = {
+        id: crypto.randomUUID(),
+        full_name: String(fd.get("full_name") || "").trim(),
+        company_name: String(fd.get("company_name") || "").trim(),
+        work_email: String(fd.get("work_email") || "").trim(),
+        whatsapp: String(fd.get("whatsapp") || "").trim(),
+        website_url: String(fd.get("website_url") || "").trim(),
+        integration_focus: "Brand Collaboration",
+        budget_range: String(fd.get("budget_range") || "").trim(),
+        objectives: String(fd.get("objectives") || "").trim(),
+        status: "pending",
+        admin_notes: "",
+        email_sent: false,
+        created_at: new Date().toISOString()
+      };
+      const { error } = await supabaseClient.from("brand_applications").insert(payload);
+      if (error) {
+        showFeedback(false, "Unable to submit: " + error.message);
+      } else {
+        e.target.reset();
+        showFeedback(true, "Thank you! Your brand collaboration application has been saved to Supabase.");
+      }
+    });
+
+    document.getElementById("creator-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const payload = {
+        id: crypto.randomUUID(),
+        full_name: String(fd.get("full_name") || "").trim(),
+        channel_name: String(fd.get("channel_name") || "").trim(),
+        email: String(fd.get("email") || "").trim(),
+        whatsapp: String(fd.get("whatsapp") || "").trim(),
+        niche: String(fd.get("niche") || "").trim(),
+        youtube_url: "",
+        youtube_subscribers: "",
+        instagram_url: String(fd.get("instagram_url") || "").trim(),
+        instagram_followers: String(fd.get("instagram_followers") || "0").trim(),
+        bio_and_rates: String(fd.get("bio_and_rates") || "").trim(),
+        avatar_url: `./public/avatars/dp-${Math.floor(Math.random() * 9) + 1}.jpg`,
+        status: "pending",
+        admin_notes: "",
+        email_sent: false,
+        created_at: new Date().toISOString()
+      };
+      const { error } = await supabaseClient.from("creator_applications").insert(payload);
+      if (error) {
+        showFeedback(false, "Unable to submit: " + error.message);
+      } else {
+        e.target.reset();
+        showFeedback(true, "Thank you! Your creator profile has been saved to Supabase for MP Media review.");
+      }
+    });
+
+    renderCreators();
+    loadCreatorsFromSupabase();
+  </script>
+</body>
+</html>
