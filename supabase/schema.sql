@@ -1,5 +1,5 @@
 -- MP Media — Supabase Database Schema
--- Applied to project: rkwzgzpdclglnhbwsykn (mp-media)
+-- Applied to project: lbktwxmvxtgwmgbgigoa (mp-media)
 
 create extension if not exists "pgcrypto";
 
