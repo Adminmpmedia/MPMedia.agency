@@ -63,6 +63,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#reviews" className="transition hover:text-violet-300">
+                  Client &amp; Creator Reviews
+                </a>
+              </li>
+              <li>
                 <a href="#contact" className="transition hover:text-violet-300">
                   Contact Us
                 </a>

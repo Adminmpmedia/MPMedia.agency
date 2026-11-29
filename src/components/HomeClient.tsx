@@ -9,6 +9,7 @@ import BrandPartnersSection from "./BrandPartnersSection";
 import CreatorsSection from "./CreatorsSection";
 import ServicesSection from "./ServicesSection";
 import ApplicationSection from "./ApplicationSection";
+import ReviewsSection from "./ReviewsSection";
 import ContactSection from "./ContactSection";
 import Footer from "./Footer";
 
@@ -57,6 +58,7 @@ export default function HomeClient({ initialCreators }: HomeClientProps) {
           preselectedMode={preselectedMode}
           preselectedNote={preselectedNote}
         />
+        <ReviewsSection />
         <ContactSection />
       </main>
       <Footer />

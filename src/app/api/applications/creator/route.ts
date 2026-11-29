@@ -12,6 +12,8 @@ export async function POST(req: NextRequest) {
     const email = body.email?.trim() || "";
     const whatsapp = body.whatsapp?.trim() || "";
     const niche = body.niche?.trim() || "";
+    const youtube_url = body.youtube_url?.trim() || "";
+    const youtube_subscribers = body.youtube_subscribers?.trim() || "";
     const instagram_url = body.instagram_url?.trim() || "";
     const instagram_followers = body.instagram_followers?.trim() || "0";
     const bio_and_rates = body.bio_and_rates?.trim() || "";
@@ -37,8 +39,8 @@ export async function POST(req: NextRequest) {
       email,
       whatsapp,
       niche,
-      youtube_url: "",
-      youtube_subscribers: "",
+      youtube_url,
+      youtube_subscribers,
       instagram_url,
       instagram_followers,
       bio_and_rates,
@@ -58,8 +60,8 @@ export async function POST(req: NextRequest) {
         email,
         whatsapp,
         niche,
-        youtube_url: "",
-        youtube_subscribers: "",
+        youtube_url,
+        youtube_subscribers,
         instagram_url,
         instagram_followers,
         bio_and_rates

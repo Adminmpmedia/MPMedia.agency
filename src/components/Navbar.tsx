@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: "BRANDS LIST", href: "#brands" },
   { label: "SERVICES", href: "#services" },
   { label: "GET REPRESENTED", href: "#apply" },
+  { label: "REVIEWS", href: "#reviews" },
   { label: "CONTACT", href: "#contact" }
 ];
 

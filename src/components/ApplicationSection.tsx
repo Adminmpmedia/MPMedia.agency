@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Building2, CheckCircle2, Loader2, Sparkles, UserCheck, AlertCircle } from "lucide-react";
+import {
+  AlertCircle,
+  Building2,
+  CheckCircle2,
+  Loader2,
+  Percent,
+  Sparkles,
+  UserCheck
+} from "lucide-react";
 import { CREATOR_NICHES } from "@/lib/seed-data";
 
 interface ApplicationSectionProps {
@@ -27,7 +35,9 @@ export default function ApplicationSection({
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  // Brand Form State
+  const [brandFeeChoice, setBrandFeeChoice] = useState<"agree" | "disagree" | "">("");
+  const [creatorFeeChoice, setCreatorFeeChoice] = useState<"agree" | "disagree" | "">("");
+
   const [brandForm, setBrandForm] = useState({
     full_name: "",
     company_name: "",
@@ -38,13 +48,14 @@ export default function ApplicationSection({
     objectives: ""
   });
 
-  // Creator Form State
   const [creatorForm, setCreatorForm] = useState({
     full_name: "",
     channel_name: "",
     email: "",
     whatsapp: "",
     niche: "",
+    youtube_url: "",
+    youtube_subscribers: "",
     instagram_url: "",
     instagram_followers: "",
     bio_and_rates: ""
@@ -65,15 +76,27 @@ export default function ApplicationSection({
 
   async function handleBrandSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true);
     setError(null);
     setSuccessMsg(null);
 
+    if (brandFeeChoice !== "agree") {
+      setError(
+        brandFeeChoice === "disagree"
+          ? "You selected Disagree. MP Media requires agreeing to the 15% agency fee policy to submit."
+          : "Please select Agree or Disagree for the 15% agency fee policy."
+      );
+      return;
+    }
+
+    setLoading(true);
     try {
       const res = await fetch("/api/applications/brand", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(brandForm)
+        body: JSON.stringify({
+          ...brandForm,
+          objectives: `${brandForm.objectives.trim()}\n\n[15% Agency Fee: Agreed]`
+        })
       });
       const data = await res.json();
       if (!res.ok) {
@@ -93,6 +116,7 @@ export default function ApplicationSection({
         budget_range: "",
         objectives: ""
       });
+      setBrandFeeChoice("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -102,15 +126,27 @@ export default function ApplicationSection({
 
   async function handleCreatorSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true);
     setError(null);
     setSuccessMsg(null);
 
+    if (creatorFeeChoice !== "agree") {
+      setError(
+        creatorFeeChoice === "disagree"
+          ? "You selected Disagree. MP Media requires agreeing to the 15% agency fee policy to register."
+          : "Please select Agree or Disagree for the 15% agency fee policy."
+      );
+      return;
+    }
+
+    setLoading(true);
     try {
       const res = await fetch("/api/applications/creator", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(creatorForm)
+        body: JSON.stringify({
+          ...creatorForm,
+          bio_and_rates: `${creatorForm.bio_and_rates.trim()}\n\n[15% Agency Fee: Agreed]`
+        })
       });
       const data = await res.json();
       if (!res.ok) {
@@ -127,10 +163,13 @@ export default function ApplicationSection({
         email: "",
         whatsapp: "",
         niche: "",
+        youtube_url: "",
+        youtube_subscribers: "",
         instagram_url: "",
         instagram_followers: "",
         bio_and_rates: ""
       });
+      setCreatorFeeChoice("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -138,11 +177,61 @@ export default function ApplicationSection({
     }
   }
 
+  function renderFeePolicy(
+    choice: "agree" | "disagree" | "",
+    onChange: (val: "agree" | "disagree") => void
+  ) {
+    return (
+      <div className="rounded-2xl border border-violet-400/25 bg-violet-500/10 p-4 backdrop-blur-md">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-2.5">
+            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-500/25 text-violet-200">
+              <Percent className="h-3.5 w-3.5" />
+            </span>
+            <div>
+              <p className="text-xs font-bold text-white">
+                15% Agency Fee Policy *
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-300">
+                MP Media applies a transparent <strong>15% agency fee</strong> on managed
+                brand &amp; creator collaborations.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onChange("agree")}
+              className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                choice === "agree"
+                  ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/30"
+                  : "border border-white/15 bg-[#050814] text-slate-300 hover:border-emerald-400/50 hover:text-white"
+              }`}
+            >
+              ✓ Agree
+            </button>
+            <button
+              type="button"
+              onClick={() => onChange("disagree")}
+              className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                choice === "disagree"
+                  ? "bg-rose-500 text-white shadow-lg shadow-rose-500/30"
+                  : "border border-white/15 bg-[#050814] text-slate-300 hover:border-rose-400/50 hover:text-white"
+              }`}
+            >
+              ✕ Disagree
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <section id="apply" className="relative py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="glass-panel relative overflow-hidden rounded-3xl p-6 sm:p-11">
-          {/* Top Radial Violet Glow */}
           <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-violet-600/25 blur-[95px]" />
 
           <div className="relative text-center">
@@ -165,7 +254,6 @@ export default function ApplicationSection({
               .
             </p>
 
-            {/* Brand / Creator Toggle Pill */}
             <div className="mt-7 inline-flex rounded-full border border-white/15 bg-[#050814] p-1.5">
               <button
                 type="button"
@@ -202,7 +290,6 @@ export default function ApplicationSection({
             </div>
           </div>
 
-          {/* Feedback Banners */}
           {error && (
             <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
@@ -217,7 +304,6 @@ export default function ApplicationSection({
             </div>
           )}
 
-          {/* BRAND APPLICATION FORM */}
           {mode === "brand" ? (
             <form onSubmit={handleBrandSubmit} className="relative mt-8 space-y-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -343,6 +429,8 @@ export default function ApplicationSection({
                 />
               </div>
 
+              {renderFeePolicy(brandFeeChoice, setBrandFeeChoice)}
+
               <button
                 type="submit"
                 disabled={loading}
@@ -359,7 +447,6 @@ export default function ApplicationSection({
               </button>
             </form>
           ) : (
-            /* CREATOR REGISTRATION FORM (No YouTube, Custom Primary Niche, Required WhatsApp) */
             <form onSubmit={handleCreatorSubmit} className="relative mt-8 space-y-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
@@ -373,14 +460,14 @@ export default function ApplicationSection({
                     onChange={(e) =>
                       setCreatorForm({ ...creatorForm, full_name: e.target.value })
                     }
-                    placeholder="e.g. Aarav Mehta"
+                    placeholder="e.g. Suhail Khan"
                     className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-slate-300">
-                    Creator / Page Name *
+                    Creator / Channel Name *
                   </label>
                   <input
                     type="text"
@@ -486,9 +573,44 @@ export default function ApplicationSection({
                 </div>
               </div>
 
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+                    YouTube Channel URL (Optional)
+                  </label>
+                  <input
+                    type="url"
+                    value={creatorForm.youtube_url}
+                    onChange={(e) =>
+                      setCreatorForm({ ...creatorForm, youtube_url: e.target.value })
+                    }
+                    placeholder="https://youtube.com/@yourchannel"
+                    className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+                    YouTube Subscribers (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={creatorForm.youtube_subscribers}
+                    onChange={(e) =>
+                      setCreatorForm({
+                        ...creatorForm,
+                        youtube_subscribers: e.target.value
+                      })
+                    }
+                    placeholder="e.g. 120K"
+                    className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
+                  />
+                </div>
+              </div>
+
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-slate-300">
-                  Page Bio, Average Reel Views &amp; Commercial Rates *
+                  Channel Bio, Average Views &amp; Commercial Rates *
                 </label>
                 <textarea
                   rows={4}
@@ -497,10 +619,12 @@ export default function ApplicationSection({
                   onChange={(e) =>
                     setCreatorForm({ ...creatorForm, bio_and_rates: e.target.value })
                   }
-                  placeholder="Tell us about your audience demographics, top AI/tech topics, average reel views, and reel/story pricing..."
+                  placeholder="Tell us about your audience demographics, top AI/tech topics, average views, and reel/video pricing..."
                   className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
                 />
               </div>
+
+              {renderFeePolicy(creatorFeeChoice, setCreatorFeeChoice)}
 
               <button
                 type="submit"
@@ -520,7 +644,7 @@ export default function ApplicationSection({
           )}
 
           <p className="mt-4 text-center text-[11px] font-medium tracking-wider text-slate-400 uppercase">
-            100% VERIFICATION CHECKS • DIRECT DELIVERY TO MP MEDIA DESK
+            100% VERIFICATION CHECKS • SAVED DIRECTLY TO SUPABASE
           </p>
         </div>
       </div>
