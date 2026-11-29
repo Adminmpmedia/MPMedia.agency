@@ -121,13 +121,13 @@ export default function HeroSection() {
         </div>
 
         {/* Animated Statistics Row */}
-        <div className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
+        <div className="perspective-scene mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
           {STATS.map((stat) => {
             const Icon = stat.icon;
             return (
               <div
                 key={stat.label}
-                className="stat-card-glow group relative overflow-hidden rounded-2xl px-6 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-violet-300/50"
+                className="tilt-3d stat-card-glow group relative overflow-hidden rounded-2xl px-6 py-6 text-center"
               >
                 <div className="pointer-events-none absolute -right-4 -bottom-4 opacity-10 transition-opacity group-hover:opacity-20">
                   <Icon className="h-20 w-20 text-white" />

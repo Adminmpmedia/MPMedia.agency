@@ -35,9 +35,9 @@ export default function ContactSection() {
           </p>
         </div>
 
-        <div className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="perspective-scene mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-5 md:grid-cols-2">
           {/* Business Gmail Card */}
-          <div className="glass-card flex flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-1 hover:border-violet-400/45">
+          <div className="tilt-3d glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-400/30 bg-rose-500/15 text-rose-300">
                 <Mail className="h-5 w-5" />
@@ -77,7 +77,7 @@ export default function ContactSection() {
           </div>
 
           {/* WhatsApp Card */}
-          <div className="glass-card flex flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-1 hover:border-emerald-400/45">
+          <div className="tilt-3d glass-card flex flex-col justify-between rounded-2xl p-6">
             <div>
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/15 text-emerald-300">
                 <MessageCircle className="h-5 w-5" />

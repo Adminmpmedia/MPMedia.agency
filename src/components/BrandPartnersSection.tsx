@@ -22,11 +22,11 @@ export default function BrandPartnersSection() {
           </div>
 
           {/* Brand Cards Grid */}
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="perspective-scene mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {BRAND_PARTNERS.map((brand) => (
               <div
                 key={brand.id}
-                className={`group relative flex min-h-[195px] flex-col justify-between overflow-hidden rounded-2xl border bg-gradient-to-br p-5 transition-all duration-300 hover:-translate-y-1.5 ${brand.accentClass}`}
+                className={`tilt-3d glass-card group relative flex min-h-[195px] flex-col justify-between overflow-hidden rounded-2xl border bg-gradient-to-br p-5 ${brand.accentClass}`}
                 style={{
                   boxShadow: `0 16px 40px -22px ${brand.glowColor}`
                 }}

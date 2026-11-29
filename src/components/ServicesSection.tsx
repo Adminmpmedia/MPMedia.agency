@@ -63,13 +63,13 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="perspective-scene mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
           {SERVICES.map((service) => {
             const Icon = service.icon;
             return (
               <div
                 key={service.title}
-                className="glass-card group flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/45"
+                className="tilt-3d glass-card group flex flex-col justify-between rounded-2xl p-6"
               >
                 <div>
                   <div className="flex items-center justify-between">

@@ -58,7 +58,7 @@ export default function ReviewsSection() {
           {REVIEWS.map((review) => (
             <article
               key={review.name}
-              className="glass-card group relative flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5"
+              className="tilt-3d glass-card group relative flex flex-col justify-between rounded-2xl p-6"
             >
               <Quote className="pointer-events-none absolute top-5 right-5 h-8 w-8 text-violet-400/20 transition group-hover:text-violet-300/40" />
               <div>
