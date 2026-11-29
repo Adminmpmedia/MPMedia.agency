@@ -85,7 +85,7 @@ export default function CreatorsSection({
 
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-3.5">
                       <div className="relative h-[60px] w-[60px] shrink-0 p-[2px]">
                         <div className="avatar-ring-spin absolute inset-0 rounded-2xl bg-gradient-to-tr from-indigo-500 via-fuchsia-500 to-violet-400 opacity-65 blur-[1px] transition-opacity duration-300 group-hover:opacity-100" />
                         <div className="relative h-14 w-14 overflow-hidden rounded-2xl bg-[#070b1a]">
@@ -97,15 +97,15 @@ export default function CreatorsSection({
                         </div>
                       </div>
 
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex min-w-0 items-center gap-1.5">
                           <h3 className="truncate font-display text-base font-bold text-white transition-colors duration-300 group-hover:text-violet-200">
                             {creator.name}
                           </h3>
                           <BadgeCheck className="h-4 w-4 shrink-0 text-violet-400 transition-transform duration-300 group-hover:scale-110 group-hover:text-cyan-300" />
                         </div>
                         <p className="truncate text-xs text-slate-400">{creator.handle}</p>
-                        <span className="mt-1.5 inline-block rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-violet-200 transition-colors group-hover:border-violet-400/50 group-hover:bg-violet-500/20">
+                        <span className="mt-1.5 inline-block max-w-full truncate rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-violet-200 transition-colors group-hover:border-violet-400/50 group-hover:bg-violet-500/20">
                           {creator.niche}
                         </span>
                       </div>

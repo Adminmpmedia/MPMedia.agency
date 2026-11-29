@@ -653,17 +653,20 @@
         <article style="transition-delay:${Math.min(idx * 55, 450)}ms" class="creator-card group flex flex-col justify-between rounded-2xl p-5">
           <div>
             <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3.5">
+              <div class="flex min-w-0 flex-1 items-center gap-3.5">
                 <div class="relative h-[60px] w-[60px] shrink-0 p-[2px]">
                   <div class="avatar-ring-spin absolute inset-0 rounded-2xl bg-gradient-to-tr from-indigo-500 via-fuchsia-500 to-violet-400 opacity-65 blur-[1px] group-hover:opacity-100"></div>
                   <div class="relative h-14 w-14 overflow-hidden rounded-2xl bg-[#070b1a]">
                     <img src="${esc(normalizeAssetPath(c.avatar_url))}" alt="${esc(c.name)}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
                   </div>
                 </div>
-                <div class="min-w-0">
-                  <h3 class="truncate font-display text-base font-bold text-white group-hover:text-violet-200">${esc(c.name)} <span class="text-violet-400">✓</span></h3>
+                <div class="min-w-0 flex-1">
+                  <div class="flex min-w-0 items-center gap-1.5">
+                    <h3 class="truncate font-display text-base font-bold text-white group-hover:text-violet-200">${esc(c.name)}</h3>
+                    <span class="shrink-0 text-violet-400">✓</span>
+                  </div>
                   <p class="truncate text-xs text-slate-400">${esc(c.handle)}</p>
-                  <span class="mt-1.5 inline-block rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-violet-200">${esc(c.niche)}</span>
+                  <span class="mt-1.5 inline-block max-w-full truncate rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-violet-200">${esc(c.niche)}</span>
                 </div>
               </div>
               <span class="shrink-0 rounded-lg border border-emerald-400/25 bg-emerald-500/15 px-2 py-1 text-[10px] font-bold text-emerald-300">${esc(c.engagement_rate)} ER</span>
