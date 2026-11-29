@@ -24,7 +24,7 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    html, body { background-color: #050717; color: #f8fafc; overflow-x: hidden; }
+    html, body { background-color: #03040c; color: #f8fafc; overflow-x: hidden; }
     .aurora-wallpaper {
       position: fixed;
       inset: 0;
@@ -32,66 +32,64 @@
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 80% 55% at 15% 12%, rgba(6, 182, 212, 0.24), transparent 60%),
-        radial-gradient(ellipse 75% 55% at 85% 18%, rgba(236, 72, 153, 0.22), transparent 60%),
-        radial-gradient(ellipse 70% 60% at 50% 52%, rgba(124, 58, 237, 0.26), transparent 65%),
-        radial-gradient(ellipse 65% 50% at 20% 85%, rgba(16, 185, 129, 0.14), transparent 60%),
-        linear-gradient(160deg, #040717 0%, #0b0a28 45%, #061428 100%);
+        radial-gradient(ellipse 80% 50% at 50% 8%, rgba(124, 58, 237, 0.28), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 18% 35%, rgba(55, 48, 163, 0.24), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 84% 28%, rgba(139, 92, 246, 0.20), transparent 60%),
+        linear-gradient(180deg, #040614 0%, #070a1c 48%, #030308 100%);
     }
-    .aurora-orb { position: absolute; border-radius: 9999px; filter: blur(115px); will-change: transform; }
-    .aurora-orb-1 { top: -10%; left: -8%; width: 520px; height: 520px; background: radial-gradient(circle, rgba(34, 211, 238, 0.34), rgba(79, 70, 229, 0.12) 70%); animation: auroraFloatA 16s ease-in-out infinite; }
-    .aurora-orb-2 { top: 18%; right: -10%; width: 560px; height: 560px; background: radial-gradient(circle, rgba(244, 114, 182, 0.30), rgba(139, 92, 246, 0.14) 70%); animation: auroraFloatB 19s ease-in-out infinite; }
-    .aurora-orb-3 { bottom: -14%; left: 28%; width: 620px; height: 480px; background: radial-gradient(circle, rgba(124, 58, 237, 0.32), rgba(16, 185, 129, 0.12) 72%); animation: auroraFloatC 22s ease-in-out infinite; }
+    .aurora-orb { position: absolute; border-radius: 9999px; filter: blur(125px); will-change: transform; }
+    .aurora-orb-1 { top: -12%; left: 12%; width: 520px; height: 460px; background: radial-gradient(circle, rgba(99, 102, 241, 0.25), rgba(79, 70, 229, 0.08) 70%); animation: auroraFloatA 18s ease-in-out infinite; }
+    .aurora-orb-2 { top: 22%; right: -8%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(139, 92, 246, 0.24), rgba(168, 85, 247, 0.08) 70%); animation: auroraFloatB 21s ease-in-out infinite; }
+    .aurora-orb-3 { bottom: -14%; left: 25%; width: 580px; height: 440px; background: radial-gradient(circle, rgba(79, 70, 229, 0.22), rgba(124, 58, 237, 0.08) 72%); animation: auroraFloatC 24s ease-in-out infinite; }
     .bg-perspective-grid {
       position: absolute;
       inset: -10%;
       background-image:
-        linear-gradient(to right, rgba(103, 232, 249, 0.065) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(196, 181, 253, 0.065) 1px, transparent 1px);
-      background-size: 54px 54px;
-      mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 100%);
-      transform: perspective(900px) rotateX(18deg) scale(1.1);
-      animation: gridDrift 24s linear infinite;
+        linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: 50px 50px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 30%, transparent 100%);
+      animation: gridDrift 28s linear infinite;
     }
     .bg-hero-mesh {
       background:
-        radial-gradient(ellipse 80% 55% at 50% 10%, rgba(34, 211, 238, 0.18), transparent 62%),
-        radial-gradient(ellipse 65% 48% at 20% 25%, rgba(124, 58, 237, 0.28), transparent 60%),
-        radial-gradient(ellipse 60% 45% at 84% 22%, rgba(236, 72, 153, 0.22), transparent 60%);
+        radial-gradient(ellipse 80% 55% at 50% 14%, rgba(124, 58, 237, 0.34), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 22% 32%, rgba(30, 58, 138, 0.38), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 80% 26%, rgba(168, 85, 247, 0.25), transparent 60%);
     }
     .perspective-scene { perspective: 1400px; }
     .glass-panel {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(155deg, rgba(24, 30, 68, 0.56) 0%, rgba(11, 14, 36, 0.78) 52%, rgba(16, 26, 56, 0.68) 100%);
-      border: 1px solid rgba(165, 243, 252, 0.22);
+      background: linear-gradient(165deg, rgba(20, 25, 54, 0.68) 0%, rgba(9, 12, 26, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow:
-        inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.24),
-        inset 0 -1px 0 0 rgba(34, 211, 238, 0.16),
-        0 32px 80px -20px rgba(0, 0, 0, 0.85),
-        0 0 48px -18px rgba(124, 58, 237, 0.35);
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 0 rgba(139, 92, 246, 0.16),
+        0 28px 72px -20px rgba(0, 0, 0, 0.88),
+        0 0 42px -18px rgba(124, 58, 237, 0.28);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       transform-style: preserve-3d;
     }
     .glass-panel::after {
       content: "";
       position: absolute;
       inset: -40%;
-      background: linear-gradient(115deg, transparent 35%, rgba(103, 232, 249, 0.06) 47%, rgba(244, 114, 182, 0.07) 52%, transparent 64%);
-      transform: translateX(-60%) rotate(8deg);
-      animation: glassSweep 10s ease-in-out infinite;
+      background: linear-gradient(115deg, transparent 35%, rgba(196, 181, 253, 0.045) 48%, rgba(255, 255, 255, 0.05) 52%, transparent 64%);
+      transform: translateX(-65%) rotate(8deg);
+      animation: glassSweep 11s ease-in-out infinite;
       pointer-events: none;
     }
     .glass-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(150deg, rgba(30, 38, 82, 0.52) 0%, rgba(12, 16, 38, 0.78) 55%, rgba(19, 28, 60, 0.68) 100%);
-      border: 1px solid rgba(196, 181, 253, 0.24);
-      box-shadow: inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 0 rgba(34, 211, 238, 0.12), 0 22px 48px -20px rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(24px) saturate(175%);
-      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      background: linear-gradient(155deg, rgba(24, 30, 66, 0.62) 0%, rgba(10, 13, 29, 0.86) 100%);
+      border: 1px solid rgba(196, 181, 253, 0.20);
+      box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.16), 0 20px 44px -22px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
       transform-style: preserve-3d;
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.38s ease;
     }
@@ -99,90 +97,90 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(120deg, transparent 20%, rgba(103, 232, 249, 0.11) 45%, rgba(244, 114, 182, 0.14) 52%, transparent 76%);
+      background: linear-gradient(115deg, transparent 20%, rgba(196, 181, 253, 0.12) 45%, rgba(240, 171, 252, 0.14) 52%, transparent 76%);
       transform: translateX(-135%);
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
     .glass-card:hover {
-      border-color: rgba(103, 232, 249, 0.52);
-      box-shadow: inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.32), 0 28px 60px -16px rgba(34, 211, 238, 0.32), 0 12px 36px -12px rgba(236, 72, 153, 0.28);
+      border-color: rgba(196, 181, 253, 0.48);
+      box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.24), 0 26px 56px -18px rgba(124, 58, 237, 0.45);
     }
     .glass-card:hover::before { transform: translateX(135%); }
     .stat-card-glow {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(145deg, rgba(6, 182, 212, 0.24) 0%, rgba(124, 58, 237, 0.38) 52%, rgba(236, 72, 153, 0.24) 100%);
-      border: 1px solid rgba(165, 243, 252, 0.38);
-      box-shadow: 0 18px 46px -10px rgba(99, 102, 241, 0.52), inset 0 1px 1.5px rgba(255, 255, 255, 0.32);
-      backdrop-filter: blur(22px) saturate(175%);
+      background: linear-gradient(145deg, rgba(79, 70, 229, 0.36) 0%, rgba(109, 40, 217, 0.42) 55%, rgba(17, 24, 58, 0.76) 100%);
+      border: 1px solid rgba(196, 181, 253, 0.38);
+      box-shadow: 0 14px 44px -10px rgba(124, 58, 237, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(18px);
       transform-style: preserve-3d;
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.35s ease;
     }
     .gradient-text {
-      background: linear-gradient(135deg, #67e8f9 0%, #c4b5fd 48%, #f472b6 100%);
+      background: linear-gradient(135deg, #e0d7ff 0%, #b794f4 45%, #818cf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .btn-primary-gradient {
-      background: linear-gradient(95deg, #06b6d4 0%, #6366f1 48%, #d946ef 100%);
-      box-shadow: 0 14px 34px -6px rgba(99, 102, 241, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.38);
+      background: linear-gradient(95deg, #4f46e5 0%, #7c3aed 55%, #a855f7 100%);
+      box-shadow: 0 12px 32px -6px rgba(124, 58, 237, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.32);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     }
     .btn-primary-gradient:hover {
-      background: linear-gradient(95deg, #22d3ee 0%, #818cf8 48%, #e879f9 100%);
-      box-shadow: 0 18px 44px -4px rgba(34, 211, 238, 0.52), 0 10px 30px -6px rgba(217, 70, 239, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      background: linear-gradient(95deg, #6366f1 0%, #8b5cf6 55%, #c084fc 100%);
+      box-shadow: 0 16px 40px -4px rgba(139, 92, 246, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.4);
     }
     .creator-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(155deg, rgba(28, 36, 78, 0.58) 0%, rgba(11, 15, 34, 0.84) 55%, rgba(18, 28, 62, 0.72) 100%);
-      border: 1px solid rgba(165, 243, 252, 0.24);
-      box-shadow: inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.22), 0 22px 46px -18px rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(24px) saturate(175%);
-      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      background: linear-gradient(155deg, rgba(25, 32, 68, 0.62) 0%, rgba(10, 13, 28, 0.88) 100%);
+      border: 1px solid rgba(196, 181, 253, 0.22);
+      box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.16), 0 20px 44px -20px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
       transform-style: preserve-3d;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
     }
     .creator-card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(115deg, transparent 20%, rgba(103, 232, 249, 0.14) 45%, rgba(244, 114, 182, 0.18) 52%, transparent 75%);
+      background: linear-gradient(115deg, transparent 20%, rgba(196, 181, 253, 0.14) 45%, rgba(240, 171, 252, 0.16) 52%, transparent 75%);
       transform: translateX(-130%);
       transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
     .creator-card:hover {
-      border-color: rgba(103, 232, 249, 0.58);
-      box-shadow: 0 30px 60px -16px rgba(99, 102, 241, 0.58), 0 0 36px -6px rgba(34, 211, 238, 0.36), inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.32);
+      border-color: rgba(196, 181, 253, 0.55);
+      box-shadow: 0 28px 58px -16px rgba(124, 58, 237, 0.55), 0 0 32px -6px rgba(99, 102, 241, 0.38), inset 0 1px 1px 0 rgba(255, 255, 255, 0.28);
     }
     .creator-card:hover::before { transform: translateX(130%); }
-    .swap-deck-stage { perspective: 1300px; transform-style: preserve-3d; }
+    .swap-deck-stage { perspective: 1300px; }
     .swap-card {
       position: absolute;
-      transform-style: preserve-3d;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, filter 0.75s ease, box-shadow 0.9s ease;
+      backface-visibility: hidden;
+      -webkit-font-smoothing: subpixel-antialiased;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, box-shadow 0.85s ease;
       cursor: pointer;
-      will-change: transform;
     }
-    .swap-card[data-slot="front"] { z-index: 30; opacity: 1; filter: blur(0px); transform: translate3d(0px, 0px, 75px) rotateY(0deg) rotateZ(0deg) scale(1); }
-    .swap-card[data-slot="left"] { z-index: 20; opacity: 0.86; filter: blur(0.3px); transform: translate3d(-118px, -16px, -65px) rotateY(22deg) rotateZ(-10deg) scale(0.84); }
-    .swap-card[data-slot="right"] { z-index: 10; opacity: 0.86; filter: blur(0.3px); transform: translate3d(118px, 18px, -90px) rotateY(-22deg) rotateZ(10deg) scale(0.84); }
+    .swap-card[data-slot="front"] { z-index: 30; opacity: 1; transform: translate3d(0px, 0px, 0px) rotateY(0deg) rotateZ(0deg) scale(1); }
+    .swap-card[data-slot="left"] { z-index: 20; opacity: 0.92; transform: translate3d(-112px, -12px, -40px) rotateY(16deg) rotateZ(-8deg) scale(0.86); }
+    .swap-card[data-slot="right"] { z-index: 10; opacity: 0.92; transform: translate3d(112px, 14px, -60px) rotateY(-16deg) rotateZ(8deg) scale(0.86); }
     @media (max-width: 640px) {
-      .swap-card[data-slot="left"] { transform: translate3d(-64px, -14px, -55px) rotateY(18deg) rotateZ(-8deg) scale(0.82); }
-      .swap-card[data-slot="right"] { transform: translate3d(64px, 16px, -75px) rotateY(-18deg) rotateZ(8deg) scale(0.82); }
+      .swap-card[data-slot="left"] { transform: translate3d(-58px, -10px, -35px) rotateY(14deg) rotateZ(-6deg) scale(0.84); }
+      .swap-card[data-slot="right"] { transform: translate3d(58px, 12px, -50px) rotateY(-14deg) rotateZ(6deg) scale(0.84); }
     }
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .avatar-ring-spin { animation: spinSlow 7s linear infinite; }
-    @keyframes auroraFloatA { 0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); } 50% { transform: translate3d(60px, 45px, 0px) scale(1.1); } }
-    @keyframes auroraFloatB { 0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); } 50% { transform: translate3d(-55px, 50px, 0px) scale(1.08); } }
-    @keyframes auroraFloatC { 0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); } 50% { transform: translate3d(45px, -45px, 0px) scale(1.12); } }
-    @keyframes glassSweep { 0%, 100% { transform: translateX(-75%) rotate(8deg); opacity: 0.25; } 50% { transform: translateX(75%) rotate(8deg); opacity: 0.65; } }
-    @keyframes gridDrift { 0% { background-position: 0px 0px; } 100% { background-position: 54px 54px; } }
+    @keyframes auroraFloatA { 0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); } 50% { transform: translate3d(45px, 35px, 0px) scale(1.06); } }
+    @keyframes auroraFloatB { 0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); } 50% { transform: translate3d(-45px, 40px, 0px) scale(1.06); } }
+    @keyframes auroraFloatC { 0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); } 50% { transform: translate3d(35px, -35px, 0px) scale(1.08); } }
+    @keyframes glassSweep { 0%, 100% { transform: translateX(-75%) rotate(8deg); opacity: 0.25; } 50% { transform: translateX(75%) rotate(8deg); opacity: 0.6; } }
+    @keyframes gridDrift { 0% { background-position: 0px 0px; } 100% { background-position: 50px 50px; } }
   </style>
 </head>
-<body class="min-h-screen bg-[#050717] font-sans text-slate-100 antialiased overflow-x-clip">
+<body class="min-h-screen bg-[#03040c] font-sans text-slate-100 antialiased overflow-x-clip">
   <!-- Animated Cyber-Aurora 3D Wallpaper -->
   <div class="aurora-wallpaper" aria-hidden="true">
     <div class="aurora-orb aurora-orb-1"></div>
@@ -310,55 +308,55 @@
             <div id="about-deck-container" class="relative flex flex-col items-center justify-center lg:col-span-6">
               <div class="swap-deck-stage relative flex h-[320px] w-full items-center justify-center">
                 <!-- Card 0: MP Media Engine -->
-                <div data-deck-idx="0" data-slot="front" onclick="focusAboutCard(0)" class="swap-card w-60 rounded-3xl border border-cyan-300/40 bg-gradient-to-br from-violet-600/95 via-indigo-700/90 to-cyan-700/90 p-6 shadow-[0_30px_70px_-10px_rgba(99,102,241,0.85)] backdrop-blur-2xl sm:w-72">
+                <div data-deck-idx="0" data-slot="front" onclick="focusAboutCard(0)" class="swap-card w-60 rounded-3xl border border-violet-300/40 bg-gradient-to-br from-[#6d28d9] via-[#5b21b6] to-[#1e1b4b] p-6 shadow-[0_24px_60px_-10px_rgba(109,40,217,0.75)] sm:w-72">
                   <div class="flex items-center justify-between">
                     <span class="rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">Campaign Live</span>
-                    <span class="text-xs font-bold text-cyan-200">+184% CTR</span>
+                    <span class="text-xs font-bold text-emerald-300">+184% CTR</span>
                   </div>
                   <div class="mt-5 font-display text-2xl font-extrabold text-white">MP Media Engine</div>
-                  <p class="mt-1.5 text-xs leading-relaxed text-white/85">Synchronized YouTube &amp; Instagram launches for AI &amp; SaaS products.</p>
-                  <div class="mt-5 space-y-2 rounded-2xl border border-white/15 bg-black/30 p-3.5 text-xs backdrop-blur-md">
+                  <p class="mt-1.5 text-xs leading-relaxed text-white/90">Synchronized YouTube &amp; Instagram launches for AI &amp; SaaS products.</p>
+                  <div class="mt-5 space-y-2 rounded-2xl border border-white/15 bg-[#050816]/80 p-3.5 text-xs">
                     <div class="flex justify-between"><span class="text-slate-200">Creator Match</span><strong class="text-white">98.4% Fit</strong></div>
-                    <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/15"><div class="h-full w-11/12 rounded-full bg-gradient-to-r from-cyan-300 via-violet-200 to-fuchsia-300"></div></div>
+                    <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/15"><div class="h-full w-11/12 rounded-full bg-gradient-to-r from-indigo-300 via-violet-200 to-white"></div></div>
                   </div>
                 </div>
 
                 <!-- Card 1: AI Tools ROAS -->
-                <div data-deck-idx="1" data-slot="right" onclick="focusAboutCard(1)" class="swap-card w-60 rounded-3xl border border-pink-300/40 bg-gradient-to-br from-rose-500/90 via-fuchsia-600/85 to-purple-900/95 p-6 shadow-[0_30px_70px_-10px_rgba(236,72,153,0.75)] backdrop-blur-2xl sm:w-72">
+                <div data-deck-idx="1" data-slot="right" onclick="focusAboutCard(1)" class="swap-card w-60 rounded-3xl border border-fuchsia-300/35 bg-gradient-to-br from-[#be185d] via-[#7e22ce] to-[#3b0764] p-6 shadow-[0_24px_60px_-10px_rgba(190,24,93,0.65)] sm:w-72">
                   <div class="flex items-center justify-between">
                     <span class="rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">AI TOOLS</span>
-                    <span class="text-xs font-bold text-amber-200">★ High Intent</span>
+                    <span class="text-xs font-bold text-emerald-300">★ High Intent</span>
                   </div>
                   <div class="mt-5 font-display text-2xl font-extrabold text-white">4.2x ROAS</div>
-                  <p class="mt-1.5 text-xs leading-relaxed text-white/85">Avg. SaaS trial lift from dedicated AI workflow &amp; gadget breakdowns.</p>
-                  <div class="mt-5 space-y-2 rounded-2xl border border-white/15 bg-black/30 p-3.5 text-xs backdrop-blur-md">
+                  <p class="mt-1.5 text-xs leading-relaxed text-white/90">Avg. SaaS trial lift from dedicated AI workflow &amp; gadget breakdowns.</p>
+                  <div class="mt-5 space-y-2 rounded-2xl border border-white/15 bg-[#050816]/80 p-3.5 text-xs">
                     <div class="flex justify-between"><span class="text-slate-200">Trial Conversion</span><strong class="text-white">4.2x Lift</strong></div>
-                    <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/15"><div class="h-full w-4/5 rounded-full bg-gradient-to-r from-amber-300 via-pink-200 to-white"></div></div>
+                    <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/15"><div class="h-full w-4/5 rounded-full bg-gradient-to-r from-pink-200 via-fuchsia-200 to-white"></div></div>
                   </div>
                 </div>
 
                 <!-- Card 2: Global Reach -->
-                <div data-deck-idx="2" data-slot="left" onclick="focusAboutCard(2)" class="swap-card w-60 rounded-3xl border border-cyan-300/45 bg-gradient-to-br from-cyan-500/90 via-blue-600/85 to-indigo-950/95 p-6 shadow-[0_30px_70px_-10px_rgba(6,182,212,0.75)] backdrop-blur-2xl sm:w-72">
+                <div data-deck-idx="2" data-slot="left" onclick="focusAboutCard(2)" class="swap-card w-60 rounded-3xl border border-indigo-300/40 bg-gradient-to-br from-[#2563eb] via-[#3730a3] to-[#0f172a] p-6 shadow-[0_24px_60px_-10px_rgba(37,99,235,0.65)] sm:w-72">
                   <div class="flex items-center justify-between">
                     <span class="rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">GLOBAL REACH</span>
-                    <span class="text-xs font-bold text-emerald-200">LIVE 24/7</span>
+                    <span class="text-xs font-bold text-emerald-300">LIVE 24/7</span>
                   </div>
                   <div class="mt-5 font-display text-2xl font-extrabold text-white">10M+ Reach</div>
-                  <p class="mt-1.5 text-xs leading-relaxed text-white/85">Monthly tech, AI &amp; gadget impressions across Instagram &amp; YouTube.</p>
-                  <div class="mt-5 space-y-2 rounded-2xl border border-white/15 bg-black/30 p-3.5 text-xs backdrop-blur-md">
+                  <p class="mt-1.5 text-xs leading-relaxed text-white/90">Monthly tech, AI &amp; gadget impressions across Instagram &amp; YouTube.</p>
+                  <div class="mt-5 space-y-2 rounded-2xl border border-white/15 bg-[#050816]/80 p-3.5 text-xs">
                     <div class="flex justify-between"><span class="text-slate-200">Active Roster</span><strong class="text-white">45+ Creators</strong></div>
-                    <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/15"><div class="h-full w-10/12 rounded-full bg-gradient-to-r from-emerald-300 via-cyan-200 to-white"></div></div>
+                    <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/15"><div class="h-full w-10/12 rounded-full bg-gradient-to-r from-sky-200 via-indigo-200 to-white"></div></div>
                   </div>
                 </div>
 
-                <div class="pointer-events-none absolute -top-2 left-6 z-40 rounded-full border border-white/25 bg-[#09112b]/90 px-3 py-1.5 text-[11px] font-bold text-white shadow-xl backdrop-blur-xl sm:left-12">▶ YouTube Tech</div>
-                <div class="pointer-events-none absolute right-6 -bottom-1 z-40 rounded-full border border-white/25 bg-[#09112b]/90 px-3 py-1.5 text-[11px] font-bold text-white shadow-xl backdrop-blur-xl sm:right-12">◈ Instagram Reels</div>
+                <div class="pointer-events-none absolute -top-2 left-6 z-40 rounded-full border border-white/20 bg-[#0b1128] px-3 py-1.5 text-[11px] font-bold text-white shadow-lg sm:left-12">▶ YouTube Tech</div>
+                <div class="pointer-events-none absolute right-6 -bottom-1 z-40 rounded-full border border-white/20 bg-[#0b1128] px-3 py-1.5 text-[11px] font-bold text-white shadow-lg sm:right-12">◈ Instagram Reels</div>
               </div>
 
-              <div class="mt-5 flex items-center gap-3 rounded-full border border-white/15 bg-black/30 px-4 py-1.5 backdrop-blur-md">
-                <button type="button" onclick="nextAboutCard()" class="text-[11px] font-bold tracking-wider text-cyan-300 uppercase hover:text-white">↻ Swap 3D Card</button>
+              <div class="mt-5 flex items-center gap-3 rounded-full border border-white/15 bg-[#090d20]/80 px-4 py-1.5 backdrop-blur-md">
+                <button type="button" onclick="nextAboutCard()" class="text-[11px] font-bold tracking-wider text-violet-300 uppercase hover:text-white">↻ Swap 3D Card</button>
                 <div class="flex items-center gap-1.5">
-                  <button type="button" id="deck-dot-0" onclick="focusAboutCard(0)" aria-label="Focus card 1" class="h-2 w-6 rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-400 transition-all duration-300"></button>
+                  <button type="button" id="deck-dot-0" onclick="focusAboutCard(0)" aria-label="Focus card 1" class="h-2 w-6 rounded-full bg-gradient-to-r from-indigo-400 to-violet-400 transition-all duration-300"></button>
                   <button type="button" id="deck-dot-1" onclick="focusAboutCard(1)" aria-label="Focus card 2" class="h-2 w-2 rounded-full bg-white/25 transition-all duration-300"></button>
                   <button type="button" id="deck-dot-2" onclick="focusAboutCard(2)" aria-label="Focus card 3" class="h-2 w-2 rounded-full bg-white/25 transition-all duration-300"></button>
                 </div>
@@ -659,12 +657,12 @@
     const FALLBACK_CREATORS = [
       { id: "cr-001", name: "Suhail Khan", handle: "@bytepilot.ai", niche: "AI Tools", bio: "Daily AI tools, automation workflows, and SaaS product breakdowns built for builders and modern creators.", avatar_url: "./public/avatars/dp-1.jpg", instagram_url: "https://www.instagram.com/bytepilot.ai/", instagram_followers: "47K", instagram_followers_count: 47000, engagement_rate: "7.2%", featured: true },
       { id: "cr-002", name: "Shubham Anand", handle: "@editz.sabyy", niche: "Tech & Editing", bio: "High-retention AI video editing reels, creative software tutorials, and viral visual effects workflows.", avatar_url: "./public/avatars/dp-2.jpg", instagram_url: "https://www.instagram.com/editz.sabyy?bqrl=ZDVjYWttbXFyd2o%3D&utm_source=qr", instagram_followers: "173K", instagram_followers_count: 173000, engagement_rate: "7.9%", featured: true },
-      { id: "cr-003", name: "VRK Tech", handle: "@vrk_techh", niche: "Tech, AI & Gadgets", bio: "Viral gadget unboxings, AI productivity apps, and practical consumer tech reviews built for high engagement.", avatar_url: "./public/avatars/vrk-tech.svg", instagram_url: "https://www.instagram.com/vrk_techh?fqnt=MXRiNGV3cnRkZXEwZg==", instagram_followers: "370K", instagram_followers_count: 370000, engagement_rate: "8.0%", featured: true },
+      { id: "cr-003", name: "Kishan", handle: "@vrk_techh", niche: "Tech, AI & Gadgets", bio: "Viral gadget unboxings, AI productivity apps, and practical consumer tech reviews built for high engagement.", avatar_url: "./public/avatars/dp-vrk.jpg", instagram_url: "https://www.instagram.com/vrk_techh?fqnt=MXRiNGV3cnRkZXEwZg==", instagram_followers: "370K", instagram_followers_count: 370000, engagement_rate: "8.0%", featured: true },
       { id: "cr-004", name: "Hina Arora", handle: "@careerwithhina", niche: "Career & Tech", bio: "Helping students and young professionals master AI productivity tools, tech careers, and SaaS upskilling.", avatar_url: "./public/avatars/dp-4.jpg", instagram_url: "https://www.instagram.com/careerwithhina?lqvp=MXh5bXlvdGJvY3JmaQ%3D%3D&utm_source=qr", instagram_followers: "241K", instagram_followers_count: 241000, engagement_rate: "7.4%", featured: true },
       { id: "cr-005", name: "Jasmeet Kaur", handle: "@studywithjasmeet", niche: "EdTech & Productivity", bio: "Sharing smart study workflows, AI research assistants, and productivity software for learners.", avatar_url: "./public/avatars/dp-5.jpg", instagram_url: "https://www.instagram.com/studywithjasmeet/", instagram_followers: "515K", instagram_followers_count: 515000, engagement_rate: "8.1%", featured: true },
       { id: "cr-006", name: "Aditya Gadhwal", handle: "@aadiiverse.ai", niche: "AI Tools", bio: "Exploring next-gen AI tools, prompt engineering, and no-code software demos for high-intent audiences.", avatar_url: "./public/avatars/dp-6.jpg", instagram_url: "https://www.instagram.com/aadiiverse.ai?lqvp=YWg5NjNzcnR3MWs3", instagram_followers: "28.8K", instagram_followers_count: 28800, engagement_rate: "7.6%", featured: true },
       { id: "cr-007", name: "Vikram Kumar", handle: "@vikram.aiguy", niche: "AI Tools", bio: "Practical AI workflows, SaaS tool comparisons, and creator automation breakdowns that convert.", avatar_url: "./public/avatars/dp-7.jpg", instagram_url: "https://www.instagram.com/vikram.aiguy", instagram_followers: "88.5K", instagram_followers_count: 88500, engagement_rate: "6.9%", featured: true },
-      { id: "cr-008", name: "Techno Yogy", handle: "@technoyogy.ai", niche: "Tech, AI & Gadgets", bio: "Breaking down cutting-edge AI tools, smart gadgets, and daily tech workflows in crisp high-reach Reels.", avatar_url: "./public/avatars/technoyogy-ai.svg", instagram_url: "https://www.instagram.com/technoyogy.ai?hvrq=MWhqc2NhczJwNWZ1eQ%3D%3D&utm_source=qr", instagram_followers: "300K+", instagram_followers_count: 300000, engagement_rate: "7.8%", featured: true },
+      { id: "cr-008", name: "Yog Sah", handle: "@technoyogy.ai", niche: "Tech, AI & Gadgets", bio: "Breaking down cutting-edge AI tools, smart gadgets, and daily tech workflows in crisp high-reach Reels.", avatar_url: "./public/avatars/dp-technoyogy.jpg", instagram_url: "https://www.instagram.com/technoyogy.ai?hvrq=MWhqc2NhczJwNWZ1eQ%3D%3D&utm_source=qr", instagram_followers: "300K+", instagram_followers_count: 300000, engagement_rate: "7.8%", featured: true },
       { id: "cr-009", name: "Mayank", handle: "@mayankraj_tandan", niche: "SaaS & Automation", bio: "AI tools, digital growth systems, and software workflows tailored for founders and creators.", avatar_url: "./public/avatars/dp-9.jpg", instagram_url: "https://www.instagram.com/mayankraj_tandan/?hl=en", instagram_followers: "107K", instagram_followers_count: 107000, engagement_rate: "7.0%", featured: true }
     ];
 
@@ -711,7 +709,7 @@
         const dot = document.getElementById("deck-dot-" + i);
         if (!dot) continue;
         dot.className = i === aboutDeckIndex
-          ? "h-2 w-6 rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-400 transition-all duration-300"
+          ? "h-2 w-6 rounded-full bg-gradient-to-r from-indigo-400 to-violet-400 transition-all duration-300"
           : "h-2 w-2 rounded-full bg-white/25 hover:bg-white/50 transition-all duration-300";
       }
     };

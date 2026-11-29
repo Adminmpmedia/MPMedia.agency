@@ -14,7 +14,7 @@ const DECK_CARDS = [
   {
     id: "engine",
     theme:
-      "border-cyan-300/40 bg-gradient-to-br from-violet-600/95 via-indigo-700/90 to-cyan-700/90 shadow-[0_30px_70px_-10px_rgba(99,102,241,0.85)]",
+      "border-violet-300/40 bg-gradient-to-br from-[#6d28d9] via-[#5b21b6] to-[#1e1b4b] shadow-[0_24px_60px_-10px_rgba(109,40,217,0.75)]",
     badge: "Campaign Live",
     rightMetric: "+184% CTR",
     title: "MP Media Engine",
@@ -22,12 +22,12 @@ const DECK_CARDS = [
     footLeft: "Creator Match",
     footRight: "98.4% Fit",
     progressWidth: "w-11/12",
-    barGradient: "from-cyan-300 via-violet-200 to-fuchsia-300"
+    barGradient: "from-indigo-300 via-violet-200 to-white"
   },
   {
     id: "ai-tools",
     theme:
-      "border-pink-300/40 bg-gradient-to-br from-rose-500/90 via-fuchsia-600/85 to-purple-900/95 shadow-[0_30px_70px_-10px_rgba(236,72,153,0.75)]",
+      "border-fuchsia-300/35 bg-gradient-to-br from-[#be185d] via-[#7e22ce] to-[#3b0764] shadow-[0_24px_60px_-10px_rgba(190,24,93,0.65)]",
     badge: "AI TOOLS",
     rightMetric: "★ High Intent",
     title: "4.2x ROAS",
@@ -35,12 +35,12 @@ const DECK_CARDS = [
     footLeft: "Trial Conversion",
     footRight: "4.2x Lift",
     progressWidth: "w-4/5",
-    barGradient: "from-amber-300 via-pink-200 to-white"
+    barGradient: "from-pink-200 via-fuchsia-200 to-white"
   },
   {
     id: "reach",
     theme:
-      "border-cyan-300/45 bg-gradient-to-br from-cyan-500/90 via-blue-600/85 to-indigo-950/95 shadow-[0_30px_70px_-10px_rgba(6,182,212,0.75)]",
+      "border-indigo-300/40 bg-gradient-to-br from-[#2563eb] via-[#3730a3] to-[#0f172a] shadow-[0_24px_60px_-10px_rgba(37,99,235,0.65)]",
     badge: "GLOBAL REACH",
     rightMetric: "LIVE 24/7",
     title: "10M+ Reach",
@@ -48,7 +48,7 @@ const DECK_CARDS = [
     footLeft: "Active Roster",
     footRight: "45+ Creators",
     progressWidth: "w-10/12",
-    barGradient: "from-emerald-300 via-cyan-200 to-white"
+    barGradient: "from-sky-200 via-indigo-200 to-white"
   }
 ];
 
@@ -75,14 +75,14 @@ export default function AboutSection() {
     <section id="about" className="perspective-scene relative py-10 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="glass-panel relative overflow-hidden rounded-3xl p-7 sm:p-11 lg:p-14">
-          <div className="pointer-events-none absolute -top-20 -right-20 h-72 w-72 rounded-full bg-cyan-500/20 blur-[95px]" />
-          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-fuchsia-600/20 blur-[95px]" />
+          <div className="pointer-events-none absolute -top-20 -right-20 h-72 w-72 rounded-full bg-violet-600/15 blur-[95px]" />
+          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-indigo-600/15 blur-[95px]" />
 
           <div className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-500/10 px-3.5 py-1 text-[11px] font-bold tracking-widest text-cyan-200 uppercase">
-                <Sparkles className="h-3 w-3 text-cyan-300" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/10 px-3.5 py-1 text-[11px] font-bold tracking-widest text-violet-300 uppercase">
+                <Sparkles className="h-3 w-3 text-violet-300" />
                 CREATOR NETWORK &amp; PLATFORM
               </div>
 
@@ -109,20 +109,20 @@ export default function AboutSection() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href="#services"
-                  className="btn-primary-gradient inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold tracking-wider text-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/15 px-5 py-2.5 text-xs font-bold tracking-wider text-violet-200 transition hover:bg-violet-500/25"
                 >
                   EXPLORE SERVICES
                 </a>
                 <a
                   href="#apply"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-bold tracking-wider text-white backdrop-blur-md transition hover:border-cyan-300/50 hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-bold tracking-wider text-white transition hover:bg-white/10"
                 >
                   BOOK A CAMPAIGN
                 </a>
               </div>
             </div>
 
-            {/* Right Interactive 3D Swapping Card Deck */}
+            {/* Right Interactive 3D Swapping Card Deck (Crisp HD Surfaces) */}
             <div
               className="relative flex flex-col items-center justify-center lg:col-span-6"
               onMouseEnter={() => setPaused(true)}
@@ -141,13 +141,13 @@ export default function AboutSection() {
                       onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") setActiveIndex(idx);
                       }}
-                      className={`swap-card w-60 rounded-3xl border p-6 backdrop-blur-2xl sm:w-72 ${card.theme}`}
+                      className={`swap-card w-60 rounded-3xl border p-6 sm:w-72 ${card.theme}`}
                     >
                       <div className="flex items-center justify-between">
                         <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">
                           {card.badge}
                         </span>
-                        <span className="text-xs font-bold text-cyan-200">
+                        <span className="text-xs font-bold text-emerald-300">
                           {card.rightMetric}
                         </span>
                       </div>
@@ -155,11 +155,11 @@ export default function AboutSection() {
                       <div className="mt-5 font-display text-2xl font-extrabold text-white">
                         {card.title}
                       </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-white/85">
+                      <p className="mt-1.5 text-xs leading-relaxed text-white/90">
                         {card.subtitle}
                       </p>
 
-                      <div className="mt-5 space-y-2 rounded-2xl border border-white/15 bg-black/30 p-3.5 backdrop-blur-md">
+                      <div className="mt-5 space-y-2 rounded-2xl border border-white/15 bg-[#050816]/80 p-3.5">
                         <div className="flex items-center justify-between text-xs">
                           <span className="text-slate-200">{card.footLeft}</span>
                           <span className="font-bold text-white">{card.footRight}</span>
@@ -174,23 +174,23 @@ export default function AboutSection() {
                   );
                 })}
 
-                {/* Floating 3D Pill Badges */}
-                <div className="pointer-events-none absolute -top-2 left-6 z-40 flex items-center gap-1.5 rounded-full border border-white/25 bg-[#09112b]/90 px-3 py-1.5 text-[11px] font-bold text-white shadow-xl backdrop-blur-xl sm:left-12">
-                  <Youtube className="h-3.5 w-3.5 text-rose-400" />
+                {/* Floating Pill Badges */}
+                <div className="pointer-events-none absolute -top-2 left-6 z-40 flex items-center gap-1.5 rounded-full border border-white/20 bg-[#0b1128] px-3 py-1.5 text-[11px] font-bold text-white shadow-lg sm:left-12">
+                  <Youtube className="h-3.5 w-3.5 text-rose-500" />
                   YouTube Tech
                 </div>
-                <div className="pointer-events-none absolute right-6 -bottom-1 z-40 flex items-center gap-1.5 rounded-full border border-white/25 bg-[#09112b]/90 px-3 py-1.5 text-[11px] font-bold text-white shadow-xl backdrop-blur-xl sm:right-12">
+                <div className="pointer-events-none absolute right-6 -bottom-1 z-40 flex items-center gap-1.5 rounded-full border border-white/20 bg-[#0b1128] px-3 py-1.5 text-[11px] font-bold text-white shadow-lg sm:right-12">
                   <Instagram className="h-3.5 w-3.5 text-fuchsia-400" />
                   Instagram Reels
                 </div>
               </div>
 
               {/* Swap Controls */}
-              <div className="mt-5 flex items-center gap-3 rounded-full border border-white/15 bg-black/30 px-4 py-1.5 backdrop-blur-md">
+              <div className="mt-5 flex items-center gap-3 rounded-full border border-white/15 bg-[#090d20]/80 px-4 py-1.5 backdrop-blur-md">
                 <button
                   type="button"
                   onClick={() => setActiveIndex((prev) => (prev + 1) % DECK_CARDS.length)}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-cyan-300 uppercase hover:text-white"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-violet-300 uppercase hover:text-white"
                 >
                   <RefreshCw className="h-3 w-3" />
                   Swap 3D Card
@@ -204,7 +204,7 @@ export default function AboutSection() {
                       onClick={() => setActiveIndex(i)}
                       className={`h-2 rounded-full transition-all duration-300 ${
                         i === activeIndex
-                          ? "w-6 bg-gradient-to-r from-cyan-400 to-fuchsia-400"
+                          ? "w-6 bg-gradient-to-r from-indigo-400 to-violet-400"
                           : "w-2 bg-white/25 hover:bg-white/50"
                       }`}
                     />
