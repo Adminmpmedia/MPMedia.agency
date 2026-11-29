@@ -22,24 +22,36 @@ export default function HomeClient({ initialCreators }: HomeClientProps) {
   const [preselectedNote, setPreselectedNote] = useState<string | undefined>();
 
   useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia("(pointer: fine)").matches) {
+      return;
+    }
+
     const cards = Array.from(
-      document.querySelectorAll<HTMLElement>(".tilt-3d, .creator-card, .glass-card")
+      document.querySelectorAll<HTMLElement>(".tilt-3d, .creator-card")
     );
     const cleanups: Array<() => void> = [];
 
     cards.forEach((card) => {
+      let rafId = 0;
       const onMove = (e: MouseEvent) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `translateY(-7px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) scale(1.018)`;
+        if (rafId) cancelAnimationFrame(rafId);
+        const clientX = e.clientX;
+        const clientY = e.clientY;
+        rafId = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          const x = (clientX - rect.left) / rect.width - 0.5;
+          const y = (clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `translateY(-5px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) scale(1.012)`;
+        });
       };
       const onLeave = () => {
+        if (rafId) cancelAnimationFrame(rafId);
         card.style.transform = "";
       };
-      card.addEventListener("mousemove", onMove);
-      card.addEventListener("mouseleave", onLeave);
+      card.addEventListener("mousemove", onMove, { passive: true });
+      card.addEventListener("mouseleave", onLeave, { passive: true });
       cleanups.push(() => {
+        if (rafId) cancelAnimationFrame(rafId);
         card.removeEventListener("mousemove", onMove);
         card.removeEventListener("mouseleave", onLeave);
       });
@@ -71,11 +83,8 @@ export default function HomeClient({ initialCreators }: HomeClientProps) {
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      {/* Animated Multi-Layer 3D Cyber-Aurora Wallpaper */}
+      {/* Lightweight Midnight-Indigo & Violet 3D Wallpaper */}
       <div className="aurora-wallpaper" aria-hidden="true">
-        <div className="aurora-orb aurora-orb-1" />
-        <div className="aurora-orb aurora-orb-2" />
-        <div className="aurora-orb aurora-orb-3" />
         <div className="bg-perspective-grid" />
       </div>
 

@@ -54,12 +54,18 @@ export default function ApplicationSection({
     email: "",
     whatsapp: "",
     niche: "",
-    youtube_url: "",
-    youtube_subscribers: "",
     instagram_url: "",
     instagram_followers: "",
+    instagram_avg_views: "",
+    instagram_reel_charges: "",
+    youtube_url: "",
+    youtube_subscribers: "",
+    youtube_avg_views: "",
+    youtube_video_charges: "",
     bio_and_rates: ""
   });
+
+  const hasYoutubeLink = creatorForm.youtube_url.trim().length > 0;
 
   useEffect(() => {
     if (preselectedMode) setMode(preselectedMode);
@@ -129,6 +135,30 @@ export default function ApplicationSection({
     setError(null);
     setSuccessMsg(null);
 
+    if (
+      !creatorForm.instagram_url.trim() ||
+      !creatorForm.instagram_followers.trim() ||
+      !creatorForm.instagram_avg_views.trim() ||
+      !creatorForm.instagram_reel_charges.trim()
+    ) {
+      setError(
+        "Please fill in all required Instagram details (URL, Followers, Avg. Reel Views, and Reels Charges)."
+      );
+      return;
+    }
+
+    if (
+      hasYoutubeLink &&
+      (!creatorForm.youtube_subscribers.trim() ||
+        !creatorForm.youtube_avg_views.trim() ||
+        !creatorForm.youtube_video_charges.trim())
+    ) {
+      setError(
+        "Since you entered a YouTube Channel URL, please fill in YouTube Subscribers, YouTube Avg. Views, and YouTube Video Charges."
+      );
+      return;
+    }
+
     if (creatorFeeChoice !== "agree") {
       setError(
         creatorFeeChoice === "disagree"
@@ -163,10 +193,14 @@ export default function ApplicationSection({
         email: "",
         whatsapp: "",
         niche: "",
-        youtube_url: "",
-        youtube_subscribers: "",
         instagram_url: "",
         instagram_followers: "",
+        instagram_avg_views: "",
+        instagram_reel_charges: "",
+        youtube_url: "",
+        youtube_subscribers: "",
+        youtube_avg_views: "",
+        youtube_video_charges: "",
         bio_and_rates: ""
       });
       setCreatorFeeChoice("");
@@ -538,73 +572,186 @@ export default function ApplicationSection({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-300">
-                    Instagram Profile URL
-                  </label>
-                  <input
-                    type="url"
-                    value={creatorForm.instagram_url}
-                    onChange={(e) =>
-                      setCreatorForm({ ...creatorForm, instagram_url: e.target.value })
-                    }
-                    placeholder="https://instagram.com/yourhandle"
-                    className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
-                  />
+              {/* Instagram Section (Required) */}
+              <div className="rounded-2xl border border-violet-400/20 bg-[#050814]/55 p-4 space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold tracking-wider text-violet-200 uppercase">
+                    Instagram Metrics &amp; Charges
+                  </span>
+                  <span className="rounded-full bg-violet-500/20 px-2.5 py-0.5 text-[10px] font-bold text-violet-200 uppercase">
+                    Required
+                  </span>
                 </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+                      Instagram Profile URL *
+                    </label>
+                    <input
+                      type="url"
+                      required
+                      value={creatorForm.instagram_url}
+                      onChange={(e) =>
+                        setCreatorForm({ ...creatorForm, instagram_url: e.target.value })
+                      }
+                      placeholder="https://instagram.com/yourhandle"
+                      className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
+                    />
+                  </div>
 
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-300">
-                    Instagram Followers
-                  </label>
-                  <input
-                    type="text"
-                    value={creatorForm.instagram_followers}
-                    onChange={(e) =>
-                      setCreatorForm({
-                        ...creatorForm,
-                        instagram_followers: e.target.value
-                      })
-                    }
-                    placeholder="e.g. 150K"
-                    className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
-                  />
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+                      Instagram Followers *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={creatorForm.instagram_followers}
+                      onChange={(e) =>
+                        setCreatorForm({
+                          ...creatorForm,
+                          instagram_followers: e.target.value
+                        })
+                      }
+                      placeholder="e.g. 150K"
+                      className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+                      Instagram Avg. Reel Views *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={creatorForm.instagram_avg_views}
+                      onChange={(e) =>
+                        setCreatorForm({
+                          ...creatorForm,
+                          instagram_avg_views: e.target.value
+                        })
+                      }
+                      placeholder="e.g. 50K+"
+                      className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+                      Instagram Reels Charges *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={creatorForm.instagram_reel_charges}
+                      onChange={(e) =>
+                        setCreatorForm({
+                          ...creatorForm,
+                          instagram_reel_charges: e.target.value
+                        })
+                      }
+                      placeholder="e.g. ₹15,000 / $200"
+                      className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
+                    />
+                  </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-300">
-                    YouTube Channel URL (Optional)
-                  </label>
-                  <input
-                    type="url"
-                    value={creatorForm.youtube_url}
-                    onChange={(e) =>
-                      setCreatorForm({ ...creatorForm, youtube_url: e.target.value })
-                    }
-                    placeholder="https://youtube.com/@yourchannel"
-                    className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
-                  />
+              {/* YouTube Section (Optional unless URL entered) */}
+              <div
+                className={`rounded-2xl border p-4 space-y-4 transition-colors ${
+                  hasYoutubeLink
+                    ? "border-amber-400/40 bg-amber-500/5"
+                    : "border-white/10 bg-[#050814]/55"
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold tracking-wider text-slate-200 uppercase">
+                    YouTube Metrics &amp; Charges
+                  </span>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
+                      hasYoutubeLink
+                        ? "bg-amber-500/20 text-amber-200"
+                        : "bg-white/10 text-slate-300"
+                    }`}
+                  >
+                    {hasYoutubeLink ? "All YouTube Fields Required" : "Optional"}
+                  </span>
                 </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+                      YouTube Channel URL (Optional)
+                    </label>
+                    <input
+                      type="url"
+                      value={creatorForm.youtube_url}
+                      onChange={(e) =>
+                        setCreatorForm({ ...creatorForm, youtube_url: e.target.value })
+                      }
+                      placeholder="https://youtube.com/@yourchannel"
+                      className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
+                    />
+                  </div>
 
-                <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-300">
-                    YouTube Subscribers (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={creatorForm.youtube_subscribers}
-                    onChange={(e) =>
-                      setCreatorForm({
-                        ...creatorForm,
-                        youtube_subscribers: e.target.value
-                      })
-                    }
-                    placeholder="e.g. 120K"
-                    className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
-                  />
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+                      YouTube Subscribers {hasYoutubeLink ? "*" : "(Optional)"}
+                    </label>
+                    <input
+                      type="text"
+                      required={hasYoutubeLink}
+                      value={creatorForm.youtube_subscribers}
+                      onChange={(e) =>
+                        setCreatorForm({
+                          ...creatorForm,
+                          youtube_subscribers: e.target.value
+                        })
+                      }
+                      placeholder="e.g. 120K"
+                      className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+                      YouTube Avg. Views {hasYoutubeLink ? "*" : "(Optional)"}
+                    </label>
+                    <input
+                      type="text"
+                      required={hasYoutubeLink}
+                      value={creatorForm.youtube_avg_views}
+                      onChange={(e) =>
+                        setCreatorForm({
+                          ...creatorForm,
+                          youtube_avg_views: e.target.value
+                        })
+                      }
+                      placeholder="e.g. 40K+"
+                      className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+                      YouTube Video Charges {hasYoutubeLink ? "*" : "(Optional)"}
+                    </label>
+                    <input
+                      type="text"
+                      required={hasYoutubeLink}
+                      value={creatorForm.youtube_video_charges}
+                      onChange={(e) =>
+                        setCreatorForm({
+                          ...creatorForm,
+                          youtube_video_charges: e.target.value
+                        })
+                      }
+                      placeholder="e.g. ₹35,000 / $450"
+                      className="w-full rounded-xl border border-white/10 bg-[#050814]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-400/60 focus:outline-none"
+                    />
+                  </div>
                 </div>
               </div>
 
