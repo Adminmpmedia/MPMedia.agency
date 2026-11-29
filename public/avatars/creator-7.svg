@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="g6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="#090d1f"/>
+  <rect x="4" y="4" width="112" height="112" rx="24" fill="url(#g6)" opacity="0.92"/>
+  <circle cx="60" cy="46" r="20" fill="#c7d2fe" opacity="0.28"/>
+  <path d="M26 106c4-20 18-30 34-30s30 10 34 30" fill="#c7d2fe" opacity="0.22"/>
+  <text x="60" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="#ffffff" letter-spacing="-1">VA</text>
+</svg>
